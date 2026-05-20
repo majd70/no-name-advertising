@@ -27,7 +27,7 @@ return [
     'about' => [
         'eyebrow' => 'About',
         'title'   => 'We make work that earns its silence.',
-        'lead'    => 'No Name is a tight, senior team of strategists, designers, writers and engineers. We work in small batches, with full ownership, end-to-end.',
+        'lead'    => 'No Name Advertising is a tight, senior team of strategists, designers, writers and engineers. We work in small batches, with full ownership, end-to-end.',
         'body'    => [
             'We believe restraint is a creative discipline. Every line, every frame, every word is earned.',
             'We work directly with founders, marketing leads and creative directors. No layers, no decks for the sake of decks.',

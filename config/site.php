@@ -22,7 +22,9 @@ return [
     */
     'brand' => [
         'name'     => 'No Name Advertising',
-        'short'    => 'No Name',
+        // Full name everywhere — keep `short` to avoid breaking partials that
+        // already reference brand.short (navbar, footer, mobile-menu, loader).
+        'short'    => 'No Name Advertising',
         'tagline'  => [
             'en' => 'A creative studio without a name. Work that needs no introduction.',
             'ar' => 'استوديو إبداعي بلا اسم. أعمال لا تحتاج إلى تقديم.',

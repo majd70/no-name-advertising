@@ -19,8 +19,8 @@ class TestimonialSeeder extends Seeder
                 'role'    => ['en' => 'CEO',              'ar' => 'الرئيس التنفيذي'],
                 'company' => ['en' => 'Aurora Capital',   'ar' => 'أورورا كابيتال'],
                 'quote'   => [
-                    'en' => 'No Name took our brand from a scattered set of assets to a single, confident voice. They are the rare studio that thinks like a strategist and ships like an engineer.',
-                    'ar' => 'حوّل فريق نو نيم علامتنا من مجموعة مبعثرة من الأصول إلى صوت واحد واثق. هم الاستوديو النادر الذي يفكر كاستراتيجي ويُسلّم كمهندس.',
+                    'en' => 'No Name Advertising took our brand from a scattered set of assets to a single, confident voice. They are the rare studio that thinks like a strategist and ships like an engineer.',
+                    'ar' => 'حوّل فريق نو نيم أدفرتايزينج علامتنا من مجموعة مبعثرة من الأصول إلى صوت واحد واثق. هم الاستوديو النادر الذي يفكر كاستراتيجي ويُسلّم كمهندس.',
                 ],
                 'photo' => null,
                 'order' => 1,
