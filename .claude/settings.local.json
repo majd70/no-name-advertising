@@ -21,7 +21,8 @@
       "Read(//tmp/**)",
       "Bash(git init *)",
       "Bash(git add *)",
-      "Bash(git -c user.email=dev@local -c user.name=\"Dev\" commit -m \"Baseline: phase-1 scaffold before fixes\")"
+      "Bash(git -c user.email=dev@local -c user.name=\"Dev\" commit -m \"Baseline: phase-1 scaffold before fixes\")",
+      "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Fix 1: remove custom animated cursor *)"
     ]
   }
 }

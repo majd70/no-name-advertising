@@ -21,7 +21,7 @@
 
     <nav class="container-x flex items-center justify-between py-5 lg:py-7" aria-label="{{ __('site.nav.menu') }}">
         {{-- Logo (text-only mark — replace with SVG in public/images/logo.svg) --}}
-        <a href="{{ route('home') }}" class="font-display font-extrabold tracking-tight text-xl lg:text-2xl leading-none" data-cursor-hover>
+        <a href="{{ route('home') }}" class="font-display font-extrabold tracking-tight text-xl lg:text-2xl leading-none">
             {{ config('site.brand.short') }}<span aria-hidden="true">.</span>
         </a>
 
@@ -32,7 +32,7 @@
                     <a href="{{ route($item['route']) }}"
                        data-nav-link
                        data-route="{{ $item['route'] }}"
-                       data-cursor-hover
+                      
                        class="relative inline-flex items-center pb-1 transition-colors hover:text-[var(--color-ink)] {{ $currentRoute === $item['route'] ? 'is-active' : 'text-[var(--color-mute)]' }}">
                         <span>{{ __('site.nav.'.$item['name']) }}</span>
                         <span class="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px origin-{{ app()->getLocale() === 'ar' ? 'right' : 'left' }} scale-x-0 bg-current transition-transform duration-500 ease-out [.is-active>&]:scale-x-100"></span>
@@ -50,7 +50,7 @@
                     aria-controls="mobile-menu"
                     aria-expanded="false"
                     data-menu-toggle
-                    data-cursor-hover>
+                   >
                 <span class="sr-only">{{ __('site.nav.menu') }}</span>
                 <span class="block h-px w-6 bg-current transition-transform duration-300"></span>
                 <span class="block h-px w-6 bg-current transition-transform duration-300"></span>

@@ -31,10 +31,6 @@
 {{-- Top scroll-progress indicator --}}
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-{{-- Custom cursor (desktop only via CSS @media) --}}
-<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
-<div class="cursor-dot"  id="cursor-dot"  aria-hidden="true"></div>
-
 {{-- Black overlay used by the Barba page transition --}}
 <div class="barba-overlay" id="barba-overlay" aria-hidden="true"></div>
 

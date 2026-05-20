@@ -15,7 +15,7 @@
                         data-portfolio-filter
                         data-filter="{{ $key }}"
                         aria-pressed="{{ $current === $key ? 'true' : 'false' }}"
-                        data-cursor-hover>
+                       >
                     {{ $label[app()->getLocale()] }}
                 </button>
             @endforeach
@@ -36,7 +36,7 @@
                            class="glightbox-trigger block"
                            data-glightbox="title: {{ $item->getTranslation('title', app()->getLocale()) }}; description: {{ $item->client_name }} · {{ $item->year }}"
                            data-no-barba
-                           data-cursor-hover>
+                          >
                             <div class="relative overflow-hidden aspect-[4/3] bg-[var(--color-soft)]">
                                 <img src="{{ $item->coverUrl() }}"
                                      alt="{{ $item->getTranslation('title', app()->getLocale()) }}"

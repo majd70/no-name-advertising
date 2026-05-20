@@ -22,7 +22,6 @@ gsap.registerPlugin(ScrollTrigger);
 import { initLenis } from './lenis.js';
 import { initBarba } from './barba.js';
 import { initNavbar } from './lib/navbar.js';
-import { initCursor } from './lib/cursor.js';
 import { initMobileMenu } from './lib/mobile-menu.js';
 import { initScrollProgress } from './lib/scroll-progress.js';
 
@@ -78,7 +77,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     initScrollProgress();
     initNavbar();
     initMobileMenu();
-    initCursor();
 
     // Splitting is global — wraps text in <span class="split-char"> spans.
     Splitting();

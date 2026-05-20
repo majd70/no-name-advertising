@@ -73,7 +73,7 @@
 
                 <button type="submit"
                         class="magnetic inline-flex items-center gap-3 rounded-full bg-[var(--color-ink)] text-[var(--color-paper)] px-8 py-4 text-sm uppercase tracking-wider font-semibold hover:bg-[var(--color-coal)] transition-colors"
-                        data-contact-submit data-cursor-hover>
+                        data-contact-submit>
                     <span data-submit-label>{{ __('site.contact.submit') }}</span>
                     <span aria-hidden="true" class="rtl:rotate-180">→</span>
                 </button>

@@ -19,7 +19,7 @@
             <a href="{{ route('portfolio') }}"
                data-nav-link data-route="portfolio"
                class="magnetic inline-flex items-center gap-3 rounded-full bg-[var(--color-ink)] text-[var(--color-paper)] px-6 py-3 text-sm tracking-wider uppercase font-semibold hover:bg-[var(--color-coal)] transition-colors"
-               data-cursor-hover>
+              >
                 <span>{{ __('site.hero.cta') }}</span>
                 <span aria-hidden="true" class="rtl:rotate-180">→</span>
             </a>
@@ -60,7 +60,7 @@
                 <h2 class="display text-5xl lg:text-7xl mt-3">{{ __('site.portfolio.title') }}</h2>
             </div>
             <a href="{{ route('portfolio') }}" data-nav-link data-route="portfolio"
-               class="hidden md:inline-flex items-center gap-2 text-sm uppercase tracking-wider hover:opacity-60 transition" data-cursor-hover>
+               class="hidden md:inline-flex items-center gap-2 text-sm uppercase tracking-wider hover:opacity-60 transition">
                 {{ __('site.portfolio.cta') }} <span aria-hidden="true" class="rtl:rotate-180">→</span>
             </a>
         </div>
@@ -69,7 +69,7 @@
             @foreach($featuredWork as $work)
                 <a href="{{ $work->link ?? route('portfolio') }}"
                    class="group block"
-                   data-cursor-hover
+                  
                    @if(! $work->link) data-nav-link data-route="portfolio" @else data-no-barba target="_blank" rel="noopener" @endif>
                     <div class="relative overflow-hidden aspect-[4/3] bg-[var(--color-soft)]">
                         <img src="{{ $work->coverUrl() }}"

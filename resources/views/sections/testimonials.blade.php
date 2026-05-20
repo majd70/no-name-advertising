@@ -53,10 +53,10 @@
 
                 <div class="flex items-center justify-between gap-6 mt-12">
                     <div class="flex gap-3">
-                        <button type="button" class="testimonials-prev p-3 border hairline rounded-full hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)] transition-colors" aria-label="Previous" data-cursor-hover>
+                        <button type="button" class="testimonials-prev p-3 border hairline rounded-full hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)] transition-colors" aria-label="Previous">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 6l-6 6 6 6" class="rtl:hidden" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 6l6 6-6 6" class="hidden rtl:block" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </button>
-                        <button type="button" class="testimonials-next p-3 border hairline rounded-full hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)] transition-colors" aria-label="Next" data-cursor-hover>
+                        <button type="button" class="testimonials-next p-3 border hairline rounded-full hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)] transition-colors" aria-label="Next">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6" class="rtl:hidden" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6l-6 6 6 6" class="hidden rtl:block" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </button>
                     </div>
