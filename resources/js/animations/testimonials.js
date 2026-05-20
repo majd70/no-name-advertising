@@ -1,7 +1,13 @@
 /**
- * Testimonials section:
- *  - Title chars reveal
- *  - Swiper fade slider with autoplay + pause on hover + prev/next
+ * Testimonials section.
+ *
+ * - Title char reveal (Splitting.js + GSAP)
+ * - Swiper fade slider, autoplay 6s, pause on hover, prev/next, pagination
+ * - Numeric counter "03 / 12" stays in sync with the active slide
+ * - RTL-aware: Swiper auto-detects from <html dir>
+ *
+ * Swiper's default blue accent is overridden globally in app.css (see
+ * `.testimonials-swiper { --swiper-theme-color: ... }`).
  */
 import { gsap } from 'gsap';
 import Swiper from 'swiper';
@@ -26,13 +32,27 @@ export function init(container) {
     const swiperEl = root.querySelector('[data-testimonials-swiper]');
     if (swiperEl) {
         if (swiper) { swiper.destroy(true, true); swiper = null; }
+
+        const counterCurrent = root.querySelector('[data-testimonials-counter] [data-current]');
+        const total          = root.querySelector('[data-testimonials-counter] [data-total]')?.textContent || '00';
+
+        const updateCounter = (i1) => {
+            if (counterCurrent) {
+                counterCurrent.textContent = String(i1).padStart(2, '0');
+            }
+        };
+
         swiper = new Swiper(swiperEl, {
             modules: [EffectFade, Autoplay, Navigation, Pagination, Keyboard, A11y],
             effect: 'fade',
             fadeEffect: { crossFade: true },
             loop: true,
             speed: 700,
-            autoplay: { delay: 6000, disableOnInteraction: false, pauseOnMouseEnter: true },
+            autoplay: {
+                delay: 6500,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
             keyboard: { enabled: true },
             navigation: {
                 nextEl: root.querySelector('.testimonials-next'),
@@ -41,10 +61,14 @@ export function init(container) {
             pagination: {
                 el: root.querySelector('.testimonials-pagination'),
                 clickable: true,
-                renderBullet: (_, className) =>
-                    `<button class="${className} w-2 h-2 rounded-full bg-current opacity-30 hover:opacity-100 transition-opacity" aria-label="Slide"></button>`,
+                // Use Swiper's default bullet markup so app.css's
+                // .swiper-pagination-bullet rules style it.
             },
             a11y: { enabled: true },
+            on: {
+                init(s)        { updateCounter(s.realIndex + 1); },
+                slideChange(s) { updateCounter(s.realIndex + 1); },
+            },
         });
     }
 

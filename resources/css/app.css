@@ -239,6 +239,40 @@ html[dir='rtl'] .marquee__track { animation-name: marquee-rtl; }
     color: var(--color-ink);
 }
 
+/* =========================================================
+   Testimonials slider — override Swiper's default blue accent
+   to stay strictly black-and-white.
+   ========================================================= */
+.testimonials-swiper {
+    --swiper-theme-color: var(--color-ink);
+    --swiper-pagination-color: var(--color-ink);
+    --swiper-pagination-bullet-inactive-color: var(--color-mute);
+    --swiper-pagination-bullet-inactive-opacity: 0.35;
+    --swiper-pagination-bullet-size: 6px;
+    --swiper-pagination-bullet-horizontal-gap: 3px;
+}
+
+.testimonials-pagination .swiper-pagination-bullet {
+    width: 24px;
+    height: 2px;
+    border-radius: 0;
+    background-color: var(--color-mute);
+    opacity: 0.35;
+    margin: 0 !important;
+    transition: width 0.35s var(--ease-power), opacity 0.35s var(--ease-power), background-color 0.35s var(--ease-power);
+}
+.testimonials-pagination .swiper-pagination-bullet:hover {
+    opacity: 0.7;
+}
+.testimonials-pagination .swiper-pagination-bullet-active {
+    width: 40px;
+    background-color: var(--color-ink);
+    opacity: 1;
+}
+html[dir='rtl'] .testimonials-pagination {
+    flex-direction: row-reverse;
+}
+
 /* Splitting.js: hide chars until GSAP reveals them */
 .split-char,
 .split-word {

@@ -26,7 +26,8 @@
       "Bash(php -r ' *)",
       "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Fix 2: stop depending on external image URLs; add local B&W placeholder pipeline *)",
       "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Fix 3: replace black-overlay transition with smooth fade+slide *)",
-      "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Fix 4: use full company name '\\\\''No Name Advertising'\\\\'' \\(AR: نو نيم أدفرتايزينج\\) everywhere *)"
+      "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Fix 4: use full company name '\\\\''No Name Advertising'\\\\'' \\(AR: نو نيم أدفرتايزينج\\) everywhere *)",
+      "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Redesign testimonials: quote-first layout, B&W swiper, initials avatar *)"
     ]
   }
 }
