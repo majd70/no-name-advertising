@@ -32,8 +32,7 @@ export function init(container) {
         }
 
         // 3. Sub + CTA
-        tl.from('[data-hero-sub]', { y: 20, autoAlpha: 0, duration: 0.6 }, '-=0.6')
-          .from('[data-hero-scroll]', { y: 20, autoAlpha: 0, duration: 0.6 }, '-=0.3');
+        tl.from('[data-hero-sub]', { y: 20, autoAlpha: 0, duration: 0.6 }, '-=0.6');
 
         // 4. Parallax background — gentle mouse-follow
         const parallax = hero.querySelector('[data-hero-parallax]');

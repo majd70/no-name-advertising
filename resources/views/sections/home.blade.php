@@ -25,16 +25,6 @@
             </a>
         </div>
 
-        {{-- Scroll indicator --}}
-        <div class="absolute bottom-8 inset-x-0 flex justify-center text-xs tracking-[0.3em] uppercase text-[var(--color-mute)]" data-hero-scroll>
-            <span class="flex flex-col items-center gap-2">
-                {{ __('site.hero.scroll') }}
-                <span class="block w-px h-12 bg-[var(--color-line)] relative overflow-hidden">
-                    <span class="absolute inset-x-0 top-0 h-1/2 bg-[var(--color-ink)] animate-pulse"></span>
-                </span>
-            </span>
-        </div>
-
         {{-- Parallax background pattern (very subtle dot grid) --}}
         <div class="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]" data-hero-parallax>
             <div class="absolute inset-0" style="background-image: radial-gradient(currentColor 1px, transparent 1px); background-size: 28px 28px;"></div>
