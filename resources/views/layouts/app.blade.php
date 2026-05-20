@@ -31,9 +31,6 @@
 {{-- Top scroll-progress indicator --}}
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-{{-- Black overlay used by the Barba page transition --}}
-<div class="barba-overlay" id="barba-overlay" aria-hidden="true"></div>
-
 {{-- ─── PERSISTENT NAVBAR ─── outside Barba wrapper so it never reloads --}}
 @include('partials.navbar')
 

@@ -142,18 +142,10 @@
 }
 
 /* =========================================================
-   Page transition overlay (Barba.js)
-   Black panel that sweeps across the screen between routes
+   Page transition (Barba.js)
+   The new transition is purely GSAP — fade + subtle slide on the
+   <div data-barba="container">. No overlay element needed.
    ========================================================= */
-.barba-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: var(--color-ink);
-    transform: translateY(100%);
-    pointer-events: none;
-    will-change: transform;
-}
 
 /* Page loader (initial reveal) */
 .page-loader {

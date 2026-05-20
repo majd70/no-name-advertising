@@ -1,17 +1,27 @@
 /**
- * Barba.js v2 setup.
+ * Barba.js v2 — smooth fade + subtle slide transition.
  *
- * The "signature transition": a black overlay sweeps up from the bottom to
- * cover the screen, the container is swapped underneath, then the overlay
- * sweeps off the top. Feels deliberate and matches the B&W aesthetic.
+ * Transition timeline (total ~1100ms):
  *
- * After every transition we:
- *   1. Reset Lenis to scrollTop 0
- *   2. Kill all ScrollTriggers from the old container
- *   3. Re-run Splitting.js on new content
- *   4. Refresh AOS
- *   5. Dispatch the per-namespace `init()` for the new container
- *   6. Refresh ScrollTrigger so positions are recalculated
+ *   leave   (500ms, power3.inOut)
+ *     - Lenis scrolls to top simultaneously (during the fade, not after)
+ *     - current container fades 1 → 0 + translateY 0 → -30px
+ *     - section's animation cleanup runs
+ *
+ *   [Barba swaps the <div data-barba="container">]
+ *
+ *   enter   (600ms, power3.out)
+ *     - new container starts at opacity 0, translateY +30px
+ *     - container fades to 1 + translateY 0
+ *     - direct children (headings, paragraphs, images, sections) reveal with
+ *       a small stagger so content unfolds progressively rather than landing
+ *       all at once
+ *     - section init() runs, ScrollTrigger refreshes, image fallback rebinds
+ *
+ * prefers-reduced-motion users get a 200ms opacity-only fade with no slide
+ * and no child stagger.
+ *
+ * GPU-friendly: only `opacity` and `transform` (via GSAP autoAlpha + y).
  */
 
 import barba from '@barba/core';
@@ -44,22 +54,17 @@ const ANIMATIONS = {
     contact:      contactAnim,
 };
 
-let activeNamespace = null;
-let activeCleanup   = null;
+let activeCleanup = null;
 
 function runSectionInit(namespace, container) {
-    activeNamespace = namespace;
-    activeCleanup   = null;
-
+    activeCleanup = null;
     const mod = ANIMATIONS[namespace];
     if (mod && typeof mod.init === 'function') {
         activeCleanup = mod.init(container) || null;
     }
-
-    // Cross-section helpers (marquees, magnetic buttons live on multiple pages).
     initMarquees(container);
     initMagneticButtons(container);
-    initImageFallback(container);   // Rebind onerror to newly injected images.
+    initImageFallback(container);
 }
 
 function runSectionCleanup() {
@@ -69,11 +74,9 @@ function runSectionCleanup() {
     activeCleanup = null;
 }
 
-function killScrollTriggers(container) {
+function killScrollTriggersOutsideContainer() {
     ScrollTrigger.getAll().forEach((st) => {
-        if (!container || container.contains(st.trigger) || container === st.trigger) {
-            st.kill();
-        }
+        if (st.trigger && !document.body.contains(st.trigger)) st.kill();
     });
 }
 
@@ -83,19 +86,32 @@ function updateActiveNav(namespace) {
     });
 }
 
+/**
+ * Pick a handful of representative top-level elements inside the new
+ * container to stagger on enter. Limited to ~8 nodes so even a long page
+ * doesn't slow down the reveal.
+ */
+function pickRevealTargets(container) {
+    if (!container) return [];
+    const candidates = container.querySelectorAll(
+        ':scope > section, :scope > div > section, :scope > [data-anim-fade], :scope h1, :scope p.eyebrow'
+    );
+    return Array.from(candidates).slice(0, 8);
+}
+
 export function initBarba() {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion =
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     barba.init({
         prevent: ({ el }) => {
-            // Skip Barba for: language switcher, external links, mailto:/tel:,
-            // anchors with target=_blank, and anything we mark `data-no-barba`.
             if (!el) return false;
             if (el.hasAttribute('data-no-barba')) return true;
             if (el.target === '_blank') return true;
             const href = el.getAttribute('href') || '';
             if (href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('#')) return true;
-            // Locale switcher: href contains a different /en/ or /ar/ prefix => external locale, full reload.
+
+            // Locale switcher (full reload across /en <-> /ar).
             const path = window.location.pathname;
             const enPrefix = path.startsWith('/en');
             const arPrefix = path.startsWith('/ar');
@@ -106,60 +122,90 @@ export function initBarba() {
 
         transitions: [
             {
-                name: 'signature-sweep',
+                name: 'fade-slide',
 
-                // Cover the current container with a black panel from the bottom.
                 async leave({ current }) {
+                    // Tear down old section's GSAP context, Swiper, GLightbox, etc.
                     runSectionCleanup();
 
-                    const overlay = document.getElementById('barba-overlay');
-                    if (!overlay || prefersReducedMotion) {
-                        gsap.set(current.container, { autoAlpha: 0 });
+                    // Scroll to top WHILE the leave animation plays (not after).
+                    // Lenis handles this smoothly; if Lenis isn't ready, fall back.
+                    const lenis = getLenis();
+                    if (lenis) lenis.scrollTo(0, { duration: 0.4, immediate: false });
+                    else window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                    if (prefersReducedMotion) {
+                        await gsap.to(current.container, {
+                            autoAlpha: 0, duration: 0.18, ease: 'power2.out',
+                        }).then();
                         return;
                     }
 
-                    await gsap.timeline({ defaults: { ease: 'expo.inOut' } })
-                        .set(overlay, { yPercent: 100 })
-                        .to(overlay, { yPercent: 0, duration: 0.7 })
-                        .set(current.container, { autoAlpha: 0 })
-                        .then();
+                    await gsap.to(current.container, {
+                        autoAlpha: 0,
+                        y: -30,
+                        duration: 0.5,
+                        ease: 'power3.inOut',
+                    }).then();
                 },
 
-                // Container swap happens between leave and enter.
                 async enter({ next }) {
-                    // Reset scroll position on the new container.
+                    // Snap scroll to absolute zero immediately on the new
+                    // container so the enter animation starts from the top.
                     const lenis = getLenis();
                     if (lenis) lenis.scrollTo(0, { immediate: true });
                     else window.scrollTo(0, 0);
 
-                    // Re-run Splitting so new [data-splitting] nodes get their chars.
+                    // Re-run Splitting + AOS on the freshly injected DOM.
                     Splitting();
-
-                    // Refresh AOS for new [data-aos] elements.
                     AOS.refreshHard();
 
                     updateActiveNav(next.namespace);
                     runSectionInit(next.namespace, next.container);
-
-                    // Refresh ScrollTrigger after content is in place.
                     ScrollTrigger.refresh();
 
-                    const overlay = document.getElementById('barba-overlay');
-                    if (!overlay || prefersReducedMotion) {
-                        gsap.set(next.container, { autoAlpha: 1 });
+                    if (prefersReducedMotion) {
+                        gsap.set(next.container, { y: 0, autoAlpha: 0 });
+                        await gsap.to(next.container, {
+                            autoAlpha: 1, duration: 0.22, ease: 'power2.out',
+                        }).then();
                         return;
                     }
 
-                    gsap.set(next.container, { autoAlpha: 1 });
-                    await gsap.timeline({ defaults: { ease: 'expo.inOut' } })
-                        .to(overlay, { yPercent: -100, duration: 0.7 })
-                        .set(overlay, { yPercent: 100 })
-                        .then();
+                    // Set the new container's pre-animation state, then animate.
+                    gsap.set(next.container, { autoAlpha: 0, y: 30 });
+
+                    const targets = pickRevealTargets(next.container);
+                    gsap.set(targets, { autoAlpha: 0, y: 18 });
+
+                    const tl = gsap.timeline();
+
+                    tl.to(next.container, {
+                        autoAlpha: 1,
+                        y: 0,
+                        duration: 0.6,
+                        ease: 'power3.out',
+                    });
+
+                    if (targets.length) {
+                        tl.to(targets, {
+                            autoAlpha: 1,
+                            y: 0,
+                            duration: 0.55,
+                            stagger: 0.07,
+                            ease: 'power3.out',
+                            // Section-level animation modules also tween some of
+                            // these elements; clearing the props ensures their
+                            // tweens land on the natural baseline.
+                            clearProps: 'opacity,visibility,transform',
+                        }, '-=0.35');
+                    }
+
+                    await tl.then();
                 },
             },
         ],
 
-        // First page load: just init the current namespace; no overlay needed.
         views: [],
     });
 
@@ -175,9 +221,6 @@ export function initBarba() {
         ScrollTrigger.refresh();
     });
 
-    // Hook into back/forward popstate — Barba handles URL updates internally,
-    // but we listen to update the body class so any global per-section CSS swap
-    // can react too.
     barba.hooks.beforeEnter(({ next }) => {
         document.body.dataset.namespace = next.namespace || '';
     });
@@ -185,15 +228,5 @@ export function initBarba() {
     barba.hooks.after(() => {
         ScrollTrigger.refresh();
         killScrollTriggersOutsideContainer();
-    });
-}
-
-/**
- * Sweep up any orphaned ScrollTriggers whose trigger element is no longer in
- * the DOM (this happens when the previous container is removed by Barba).
- */
-function killScrollTriggersOutsideContainer() {
-    ScrollTrigger.getAll().forEach((st) => {
-        if (st.trigger && !document.body.contains(st.trigger)) st.kill();
     });
 }
