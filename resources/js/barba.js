@@ -43,6 +43,9 @@ import * as contactAnim       from './animations/contact.js';
 import { initMarquees }       from './lib/marquee.js';
 import { initMagneticButtons } from './lib/magnetic.js';
 import { initImageFallback }  from './lib/img-fallback.js';
+import { initWordReveals }    from './lib/word-reveal.js';
+import { initParallax }       from './lib/parallax.js';
+import { initScramble }       from './lib/scramble.js';
 
 const ANIMATIONS = {
     home:         homeAnim,
@@ -65,6 +68,9 @@ function runSectionInit(namespace, container) {
     initMarquees(container);
     initMagneticButtons(container);
     initImageFallback(container);
+    initWordReveals(container);
+    initParallax(container);
+    initScramble(container);
 }
 
 function runSectionCleanup() {

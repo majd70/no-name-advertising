@@ -1,5 +1,7 @@
-<footer class="bg-[var(--color-ink)] text-[var(--color-paper)] relative" data-footer>
-    <div class="container-x py-20 lg:py-28 grid gap-12 lg:grid-cols-12">
+<footer class="bg-[var(--color-ink)] text-[var(--color-paper)] relative overflow-hidden" data-footer data-spotlight>
+    {{-- Cursor-following spotlight (desktop only — see lib/spotlight.js) --}}
+    <div aria-hidden="true" class="spotlight-layer pointer-events-none absolute inset-0"></div>
+    <div class="container-x py-20 lg:py-28 grid gap-12 lg:grid-cols-12 relative z-10">
 
         {{-- Brand block --}}
         <div class="lg:col-span-5 space-y-6">
@@ -56,7 +58,7 @@
         </div>
     </div>
 
-    <div class="border-t border-white/10">
+    <div class="border-t border-white/10 relative z-10">
         <div class="container-x py-6 flex flex-wrap items-center justify-between gap-2 text-xs text-white/50">
             <span>© {{ now()->year }} {{ config('site.brand.name') }}. {{ __('site.footer.rights') }}</span>
             <span>{{ __('site.footer.colophon') }}</span>

@@ -17,7 +17,7 @@
 <div data-barba="container" data-barba-namespace="testimonials" class="pt-32 lg:pt-40" data-testimonials>
 
     <section class="container-x">
-        <p class="eyebrow">{{ __('site.testimonials.eyebrow') }}</p>
+        <p class="eyebrow" data-anim-scramble>{{ __('site.testimonials.eyebrow') }}</p>
         <h1 class="display mt-4 split-reveal" data-splitting>{{ __('site.testimonials.title') }}</h1>
     </section>
 

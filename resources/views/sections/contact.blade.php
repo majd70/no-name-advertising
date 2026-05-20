@@ -6,9 +6,9 @@
     <section class="container-x grid lg:grid-cols-12 gap-12">
         {{-- Left: heading + studio info --}}
         <div class="lg:col-span-5 lg:sticky lg:top-32 self-start">
-            <p class="eyebrow">{{ __('site.contact.eyebrow') }}</p>
+            <p class="eyebrow" data-anim-scramble>{{ __('site.contact.eyebrow') }}</p>
             <h1 class="display mt-4 split-reveal" data-splitting>{{ __('site.contact.title') }}</h1>
-            <p class="mt-8 max-w-md text-lg text-[var(--color-mute)]">{{ __('site.contact.lead') }}</p>
+            <p class="mt-8 max-w-md text-lg text-[var(--color-mute)]" data-anim-words>{{ __('site.contact.lead') }}</p>
 
             <dl class="mt-12 space-y-6 text-sm">
                 <div>

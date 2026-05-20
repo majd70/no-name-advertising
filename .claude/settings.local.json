@@ -28,7 +28,10 @@
       "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Fix 3: replace black-overlay transition with smooth fade+slide *)",
       "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Fix 4: use full company name '\\\\''No Name Advertising'\\\\'' \\(AR: نو نيم أدفرتايزينج\\) everywhere *)",
       "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Redesign testimonials: quote-first layout, B&W swiper, initials avatar *)",
-      "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Remove scroll indicator from hero *)"
+      "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Remove scroll indicator from hero *)",
+      "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Speed up page transition + layered motion *)",
+      "Bash(git reset *)",
+      "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Add rich motion layer: parallax, word + scramble reveals, spotlight, hover overlays *)"
     ]
   }
 }

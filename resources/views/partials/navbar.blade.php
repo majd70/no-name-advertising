@@ -32,8 +32,7 @@
                     <a href="{{ route($item['route']) }}"
                        data-nav-link
                        data-route="{{ $item['route'] }}"
-                      
-                       class="relative inline-flex items-center pb-1 transition-colors hover:text-[var(--color-ink)] {{ $currentRoute === $item['route'] ? 'is-active' : 'text-[var(--color-mute)]' }}">
+                       class="magnetic-soft relative inline-flex items-center pb-1 transition-colors hover:text-[var(--color-ink)] {{ $currentRoute === $item['route'] ? 'is-active' : 'text-[var(--color-mute)]' }}">
                         <span>{{ __('site.nav.'.$item['name']) }}</span>
                         <span class="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px origin-{{ app()->getLocale() === 'ar' ? 'right' : 'left' }} scale-x-0 bg-current transition-transform duration-500 ease-out [.is-active>&]:scale-x-100"></span>
                     </a>

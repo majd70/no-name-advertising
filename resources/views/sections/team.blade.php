@@ -4,9 +4,9 @@
 <div data-barba="container" data-barba-namespace="team" class="pt-32 lg:pt-40" data-team>
 
     <section class="container-x">
-        <p class="eyebrow">{{ __('site.team.eyebrow') }}</p>
+        <p class="eyebrow" data-anim-scramble>{{ __('site.team.eyebrow') }}</p>
         <h1 class="display mt-4 split-reveal" data-splitting>{{ __('site.team.title') }}</h1>
-        <p class="mt-8 max-w-2xl text-xl text-[var(--color-mute)]">{{ __('site.team.lead') }}</p>
+        <p class="mt-8 max-w-2xl text-xl text-[var(--color-mute)]" data-anim-words>{{ __('site.team.lead') }}</p>
     </section>
 
     <section class="container-x section">
@@ -17,7 +17,8 @@
                         <img src="{{ $member->photoUrl() }}"
                              alt="{{ $member->getTranslation('name', app()->getLocale()) }}"
                              loading="lazy" decoding="async"
-                             class="img-mono w-full h-full object-cover group-hover:scale-[1.03]">
+                             data-img-fallback data-parallax data-parallax-speed="0.1"
+                             class="img-mono w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]">
 
                         {{-- Social icons overlay (fade in on hover) --}}
                         @if($member->social_links)

@@ -4,9 +4,9 @@
 <div data-barba="container" data-barba-namespace="clients" class="pt-32 lg:pt-40" data-clients>
 
     <section class="container-x">
-        <p class="eyebrow">{{ __('site.clients.eyebrow') }}</p>
+        <p class="eyebrow" data-anim-scramble>{{ __('site.clients.eyebrow') }}</p>
         <h1 class="display mt-4 split-reveal" data-splitting>{{ __('site.clients.title') }}</h1>
-        <p class="mt-8 max-w-2xl text-xl text-[var(--color-mute)]">{{ __('site.clients.lead') }}</p>
+        <p class="mt-8 max-w-2xl text-xl text-[var(--color-mute)]" data-anim-words>{{ __('site.clients.lead') }}</p>
     </section>
 
     {{-- Marquee row 1 --}}

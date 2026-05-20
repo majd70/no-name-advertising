@@ -4,7 +4,7 @@
 <div data-barba="container" data-barba-namespace="portfolio" class="pt-32 lg:pt-40" data-portfolio>
 
     <section class="container-x">
-        <p class="eyebrow">{{ __('site.portfolio.eyebrow') }}</p>
+        <p class="eyebrow" data-anim-scramble>{{ __('site.portfolio.eyebrow') }}</p>
         <h1 class="display mt-4 split-reveal" data-splitting>{{ __('site.portfolio.title') }}</h1>
 
         {{-- Filter bar --}}
@@ -35,13 +35,21 @@
                         <a href="{{ $item->coverUrl() }}"
                            class="glightbox-trigger block"
                            data-glightbox="title: {{ $item->getTranslation('title', app()->getLocale()) }}; description: {{ $item->client_name }} · {{ $item->year }}"
-                           data-no-barba
-                          >
+                           data-no-barba>
                             <div class="relative overflow-hidden aspect-[4/3] bg-[var(--color-soft)]">
                                 <img src="{{ $item->coverUrl() }}"
                                      alt="{{ $item->getTranslation('title', app()->getLocale()) }}"
                                      loading="lazy" decoding="async"
-                                     class="img-mono w-full h-full object-cover group-hover:scale-[1.04]">
+                                     data-img-fallback data-parallax data-parallax-speed="0.12"
+                                     class="img-mono w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]">
+
+                                {{-- Hover overlay --}}
+                                <div class="pointer-events-none absolute inset-0 bg-[var(--color-ink)]/0 group-hover:bg-[var(--color-ink)]/15 transition-colors duration-500"></div>
+                                <div class="pointer-events-none absolute inset-x-0 bottom-0 p-5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                                    <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold bg-[var(--color-paper)] text-[var(--color-ink)] px-3 py-2">
+                                        {{ __('site.portfolio.cta') }} <span aria-hidden="true" class="rtl:rotate-180">→</span>
+                                    </span>
+                                </div>
                             </div>
                         </a>
                         <div class="mt-5 flex items-baseline justify-between gap-4">

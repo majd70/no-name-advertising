@@ -4,10 +4,10 @@
 <div data-barba="container" data-barba-namespace="about" class="pt-32 lg:pt-40" data-about>
 
     <section class="container-x">
-        <p class="eyebrow" data-anim-fade>{{ __('site.about.eyebrow') }}</p>
+        <p class="eyebrow" data-anim-fade data-anim-scramble>{{ __('site.about.eyebrow') }}</p>
         <h1 class="display mt-4 split-reveal" data-splitting>{{ __('site.about.title') }}</h1>
 
-        <p class="mt-10 max-w-3xl text-xl lg:text-2xl leading-snug text-[var(--color-mute)]" data-anim-fade>
+        <p class="mt-10 max-w-3xl text-xl lg:text-2xl leading-snug text-[var(--color-mute)]" data-anim-words>
             {{ __('site.about.lead') }}
         </p>
     </section>
@@ -33,13 +33,13 @@
                 <img src="{{ route('placeholder', ['label' => 'Studio', 'w' => 900, 'h' => 1100]) }}"
                      alt="{{ __('site.about.eyebrow') }} — {{ config('site.brand.name') }}"
                      loading="lazy" decoding="async"
-                     data-img-fallback
+                     data-img-fallback data-parallax data-parallax-speed="0.2"
                      class="img-mono w-full h-full object-cover">
             </div>
         </div>
         <div class="lg:col-span-6 lg:col-start-7 space-y-6 text-lg leading-relaxed text-[var(--color-mute)]">
             @foreach(__('site.about.body') as $paragraph)
-                <p data-anim-fade>{{ $paragraph }}</p>
+                <p data-anim-words>{{ $paragraph }}</p>
             @endforeach
         </div>
     </section>

@@ -25,6 +25,11 @@ import { initNavbar } from './lib/navbar.js';
 import { initMobileMenu } from './lib/mobile-menu.js';
 import { initScrollProgress } from './lib/scroll-progress.js';
 import { initImageFallback } from './lib/img-fallback.js';
+import { initWordReveals } from './lib/word-reveal.js';
+import { initParallax } from './lib/parallax.js';
+import { initScramble } from './lib/scramble.js';
+import { initSpotlights } from './lib/spotlight.js';
+import { initMagneticButtons } from './lib/magnetic.js';
 
 const prefersReducedMotion =
     typeof window !== 'undefined' &&
@@ -39,37 +44,52 @@ window.NoName = {
 document.documentElement.classList.toggle('reduced-motion', prefersReducedMotion);
 
 /**
- * Reveal the page after the first paint:
- *   - Animate the loader letter
- *   - Fade the loader out
- *   - Hand control to Barba.js
+ * Reveal the page after the first paint.
+ *
+ * Returns TWO promises:
+ *   - readyAt:  resolves when section animations should START (mid-fade).
+ *               The loader is still partially covering at this point, but
+ *               kicking section anims here means their first frames are
+ *               already painted when the loader becomes transparent.
+ *   - doneAt:   resolves when the loader is fully gone (for cleanup).
+ *
+ * Sequence (~900ms total, was ~1.9s):
+ *   0      letter reveals (0.55s)
+ *   0.55   loader starts fading (0.4s)
+ *   0.7    readyAt resolves → section animations begin
+ *   0.95   doneAt resolves → loader removed
  */
 function revealPage() {
     const loader  = document.getElementById('page-loader');
     const letter  = document.querySelector('[data-loader-letter]');
     const sub     = document.querySelector('[data-loader-sub]');
 
-    if (!loader) return Promise.resolve();
+    if (!loader) return { readyAt: Promise.resolve(), doneAt: Promise.resolve() };
 
-    return new Promise((resolve) => {
-        const tl = gsap.timeline({
-            defaults: { ease: 'expo.out' },
-            onComplete: () => {
-                loader.remove();
-                resolve();
-            },
-        });
+    if (prefersReducedMotion) {
+        gsap.set(loader, { autoAlpha: 0 });
+        loader.remove();
+        return { readyAt: Promise.resolve(), doneAt: Promise.resolve() };
+    }
 
-        if (prefersReducedMotion) {
-            gsap.set(loader, { autoAlpha: 0 });
-            loader.remove();
-            return resolve();
-        }
+    let resolveReady, resolveDone;
+    const readyAt = new Promise((r) => { resolveReady = r; });
+    const doneAt  = new Promise((r) => { resolveDone  = r; });
 
-        if (letter) tl.to(letter, { y: '0%', autoAlpha: 1, duration: 0.9 });
-        if (sub)    tl.to(sub,    { autoAlpha: 0.6, duration: 0.6 }, '<0.1');
-        tl.to(loader, { autoAlpha: 0, duration: 0.6, delay: 0.4 });
+    const tl = gsap.timeline({
+        defaults: { ease: 'expo.out' },
+        onComplete: () => { loader.remove(); resolveDone(); },
     });
+
+    if (letter) tl.to(letter, { y: '0%', autoAlpha: 1, duration: 0.55 });
+    if (sub)    tl.to(sub,    { autoAlpha: 0.6, duration: 0.4 }, '<0.05');
+
+    // Loader fade starts here; midway through, signal page:ready so
+    // section animations overlap with the loader fadeout.
+    tl.to(loader, { autoAlpha: 0, duration: 0.4 }, '+=0.05')
+      .call(resolveReady, [], '-=0.25');
+
+    return { readyAt, doneAt };
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -79,6 +99,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     initNavbar();
     initMobileMenu();
     initImageFallback();   // Bind onerror handler to every <img> on the page.
+    initSpotlights();      // Cursor-following radial gradient on [data-spotlight].
+    initMagneticButtons(); // Bind .magnetic / .magnetic-soft on the persistent navbar.
 
     // Splitting is global — wraps text in <span class="split-char"> spans.
     Splitting();
@@ -94,7 +116,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Boot Barba.js (handles transitions + per-namespace animations).
     initBarba();
 
-    // Fade out loader & kick off the first section's enter animation.
-    await revealPage();
+    // Start the loader fade. `readyAt` resolves mid-fade so section
+    // animations start *during* the fadeout (no idle gap between
+    // "loader gone" and "text starts moving").
+    const { readyAt } = revealPage();
+    await readyAt;
     window.dispatchEvent(new CustomEvent('page:ready'));
 });

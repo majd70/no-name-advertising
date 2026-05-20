@@ -5,13 +5,13 @@
 
     {{-- ───────────── HERO ───────────── --}}
     <section class="container-x relative min-h-[88vh] flex flex-col justify-center" data-hero>
-        <p class="eyebrow" data-hero-eyebrow>{{ __('site.hero.eyebrow') }}</p>
+        <p class="eyebrow" data-hero-eyebrow data-anim-scramble>{{ __('site.hero.eyebrow') }}</p>
 
         <h1 class="display mt-4 split-reveal" data-splitting data-hero-headline>
             {{ __('site.hero.headline') }}
         </h1>
 
-        <p class="mt-8 max-w-xl text-lg text-[var(--color-mute)]" data-hero-sub>
+        <p class="mt-8 max-w-xl text-lg text-[var(--color-mute)]" data-hero-sub data-anim-words>
             {{ __('site.hero.sub') }}
         </p>
 
@@ -46,7 +46,7 @@
     <section class="section container-x">
         <div class="flex items-end justify-between mb-12">
             <div>
-                <p class="eyebrow">{{ __('site.portfolio.eyebrow') }}</p>
+                <p class="eyebrow" data-anim-scramble>{{ __('site.portfolio.eyebrow') }}</p>
                 <h2 class="display text-5xl lg:text-7xl mt-3">{{ __('site.portfolio.title') }}</h2>
             </div>
             <a href="{{ route('portfolio') }}" data-nav-link data-route="portfolio"
@@ -59,17 +59,25 @@
             @foreach($featuredWork as $work)
                 <a href="{{ $work->link ?? route('portfolio') }}"
                    class="group block"
-                  
                    @if(! $work->link) data-nav-link data-route="portfolio" @else data-no-barba target="_blank" rel="noopener" @endif>
                     <div class="relative overflow-hidden aspect-[4/3] bg-[var(--color-soft)]">
                         <img src="{{ $work->coverUrl() }}"
                              alt="{{ $work->getTranslation('title', app()->getLocale()) }}"
                              loading="lazy" decoding="async"
-                             class="img-mono w-full h-full object-cover group-hover:scale-[1.03]"
+                             data-img-fallback data-parallax data-parallax-speed="0.15"
+                             class="img-mono w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                              data-anim-image>
+
+                        {{-- Hover overlay: dark veil + "VIEW" label slides up --}}
+                        <div class="pointer-events-none absolute inset-0 bg-[var(--color-ink)]/0 group-hover:bg-[var(--color-ink)]/15 transition-colors duration-500"></div>
+                        <div class="pointer-events-none absolute inset-x-0 bottom-0 p-5 lg:p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                            <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold bg-[var(--color-paper)] text-[var(--color-ink)] px-3 py-2">
+                                {{ __('site.portfolio.cta') }} <span aria-hidden="true" class="rtl:rotate-180">→</span>
+                            </span>
+                        </div>
                     </div>
                     <div class="mt-5 flex items-start justify-between gap-4">
-                        <h3 class="text-xl lg:text-2xl font-semibold leading-snug">
+                        <h3 class="text-xl lg:text-2xl font-semibold leading-snug transition-transform duration-500 group-hover:translate-x-2 rtl:group-hover:-translate-x-2">
                             {{ $work->getTranslation('title', app()->getLocale()) }}
                         </h3>
                         <span class="eyebrow shrink-0 mt-1">{{ ucfirst($work->category) }}</span>
@@ -82,7 +90,7 @@
     {{-- ───────────── CLIENT LOGO STRIP ───────────── --}}
     <section class="border-t hairline py-12">
         <div class="container-x">
-            <p class="eyebrow mb-8">{{ __('site.clients.eyebrow') }}</p>
+            <p class="eyebrow mb-8" data-anim-scramble>{{ __('site.clients.eyebrow') }}</p>
             <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-8 items-center">
                 @foreach($clientLogos as $client)
                     <a href="{{ $client->website ?: '#' }}" target="_blank" rel="noopener"

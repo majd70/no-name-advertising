@@ -273,15 +273,44 @@ html[dir='rtl'] .testimonials-pagination {
     flex-direction: row-reverse;
 }
 
-/* Splitting.js: hide chars until GSAP reveals them */
+/* Splitting.js: hide chars / words until GSAP reveals them */
 .split-char,
-.split-word {
+.split-word,
+.word {
     display: inline-block;
     will-change: transform, opacity;
 }
 .split-reveal .split-char {
     transform: translateY(110%);
     opacity: 0;
+}
+/* Hide JS-animated text at first paint so there's no flicker between
+   "fully-painted real text" and "JS-staged pre-state" on hard reload.
+   Each JS module removes the :not() qualifier by adding its done-class. */
+[data-anim-words]:not(.is-word-revealed),
+[data-anim-scramble]:not(.is-scrambled) {
+    visibility: hidden;
+}
+[data-anim-words] .word {
+    line-height: inherit;
+}
+
+/* =========================================================
+   Cursor spotlight — used on the dark footer.
+   The container has [data-spotlight]; this child layer reads
+   --spot-x / --spot-y custom props set by lib/spotlight.js.
+   ========================================================= */
+.spotlight-layer {
+    background: radial-gradient(
+        500px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(255, 255, 255, 0.07),
+        transparent 65%
+    );
+    transition: background 0.2s linear;
+    z-index: 0;
+}
+@media (hover: none) {
+    .spotlight-layer { display: none; }
 }
 
 /* Utility — invisible but readable to screen readers */
