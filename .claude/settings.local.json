@@ -18,7 +18,10 @@
       "Bash(curl -s -o /tmp/ar.html -w \"HTTP:%{http_code} bytes:%{size_download}\\\\n\" -L http://127.0.0.1:8000/ar/portfolio)",
       "Bash(curl -s -o /tmp/contact.html -w \"HTTP:%{http_code} bytes:%{size_download}\\\\n\" -L http://127.0.0.1:8000/en/contact)",
       "Bash(grep -oE \"<title>[^<]+</title>\" /tmp/home.html /tmp/en.html /tmp/ar.html /tmp/contact.html 2>&1 | head -10 *)",
-      "Read(//tmp/**)"
+      "Read(//tmp/**)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git -c user.email=dev@local -c user.name=\"Dev\" commit -m \"Baseline: phase-1 scaffold before fixes\")"
     ]
   }
 }
