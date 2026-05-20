@@ -3,6 +3,11 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Mcamara\LaravelLocalization\Middleware\LaravelLocalizationRedirectFilter;
+use Mcamara\LaravelLocalization\Middleware\LaravelLocalizationRoutes;
+use Mcamara\LaravelLocalization\Middleware\LaravelLocalizationViewPath;
+use Mcamara\LaravelLocalization\Middleware\LocaleCookieRedirect;
+use Mcamara\LaravelLocalization\Middleware\LocaleSessionRedirect;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -11,7 +16,19 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Aliases used by routes/web.php to wrap the localized group.
+        $middleware->alias([
+            'localize'                => LaravelLocalizationRoutes::class,
+            'localizationRedirect'    => LaravelLocalizationRedirectFilter::class,
+            'localeSessionRedirect'   => LocaleSessionRedirect::class,
+            'localeCookieRedirect'    => LocaleCookieRedirect::class,
+            'localeViewPath'          => LaravelLocalizationViewPath::class,
+        ]);
+
+        // Security headers — applied site-wide.
+        $middleware->web(append: [
+            \App\Http\Middleware\SecurityHeaders::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

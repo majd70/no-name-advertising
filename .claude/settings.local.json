@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php --version)",
+      "Bash(composer --version)",
+      "Bash(npm --version)",
+      "Bash(\"c:/xampp-php8.2-new/mysql/bin/mysql\" -u root -e \"SHOW DATABASES LIKE 'no-name-advertising';\")",
+      "Bash(composer require *)",
+      "Bash(ls -la /c/Users/TSC/AppData/Local/Temp/claude/c--xampp-php8-2-new-htdocs-Egital-no-name-advertising/192b6009-7eeb-4f3f-892d-9d7fde29aebc/tasks/ 2>&1)",
+      "Read(//c/Users/TSC/AppData/Local/Temp/claude/c--xampp-php8-2-new-htdocs-Egital-no-name-advertising/192b6009-7eeb-4f3f-892d-9d7fde29aebc/tasks//**)",
+      "Bash(php artisan *)",
+      "Bash(npm run *)",
+      "Bash(ls /c/Users/TSC/.claude/projects/c--xampp-php8-2-new-htdocs-Egital-no-name-advertising/memory/ 2>&1)",
+      "Read(//c/Users/TSC/.claude/projects/c--xampp-php8-2-new-htdocs-Egital-no-name-advertising/memory//**)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8000/up)",
+      "Bash(curl -s -o /tmp/home.html -w \"HTTP:%{http_code} bytes:%{size_download}\\\\n\" -L http://127.0.0.1:8000/)",
+      "Bash(curl -s -o /tmp/en.html -w \"HTTP:%{http_code} bytes:%{size_download}\\\\n\" -L http://127.0.0.1:8000/en)",
+      "Bash(curl -s -o /tmp/ar.html -w \"HTTP:%{http_code} bytes:%{size_download}\\\\n\" -L http://127.0.0.1:8000/ar/portfolio)",
+      "Bash(curl -s -o /tmp/contact.html -w \"HTTP:%{http_code} bytes:%{size_download}\\\\n\" -L http://127.0.0.1:8000/en/contact)",
+      "Bash(grep -oE \"<title>[^<]+</title>\" /tmp/home.html /tmp/en.html /tmp/ar.html /tmp/contact.html 2>&1 | head -10 *)",
+      "Read(//tmp/**)"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+@extends('layouts.app')
+
+@section('section')
+<div data-barba="container" data-barba-namespace="about" class="pt-32 lg:pt-40" data-about>
+
+    <section class="container-x">
+        <p class="eyebrow" data-anim-fade>{{ __('site.about.eyebrow') }}</p>
+        <h1 class="display mt-4 split-reveal" data-splitting>{{ __('site.about.title') }}</h1>
+
+        <p class="mt-10 max-w-3xl text-xl lg:text-2xl leading-snug text-[var(--color-mute)]" data-anim-fade>
+            {{ __('site.about.lead') }}
+        </p>
+    </section>
+
+    {{-- Stats counters --}}
+    <section class="section">
+        <div class="container-x grid grid-cols-2 lg:grid-cols-4 gap-y-12 border-y hairline py-12">
+            @foreach($stats as $stat)
+                <div class="text-center lg:text-start">
+                    <span class="block font-display font-extrabold text-5xl lg:text-7xl tracking-tighter tabular-nums"
+                          data-counter
+                          data-counter-target="{{ $stat['value'] }}">0</span>
+                    <span class="eyebrow mt-3 block">{{ $stat['label'][app()->getLocale()] }}</span>
+                </div>
+            @endforeach
+        </div>
+    </section>
+
+    {{-- Two-column body --}}
+    <section class="container-x grid lg:grid-cols-12 gap-10 pb-24">
+        <div class="lg:col-span-5">
+            <div class="aspect-[4/5] bg-[var(--color-soft)] overflow-hidden relative" data-anim-mask>
+                <img src="https://picsum.photos/seed/about-studio/900/1100"
+                     alt="Studio interior"
+                     loading="lazy" decoding="async"
+                     class="img-mono w-full h-full object-cover">
+            </div>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 space-y-6 text-lg leading-relaxed text-[var(--color-mute)]">
+            @foreach(__('site.about.body') as $paragraph)
+                <p data-anim-fade>{{ $paragraph }}</p>
+            @endforeach
+        </div>
+    </section>
+
+</div>
+@endsection
