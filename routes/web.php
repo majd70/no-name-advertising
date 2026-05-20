@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\PlaceholderController;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
@@ -41,6 +42,11 @@ Route::group([
         ->name('contact.store');
 
 });
+
+// Locale-free image utility — generates a B&W SVG placeholder on demand.
+// Used by model helpers when an image column is null, and by <img onerror> as
+// the global image-fallback target.
+Route::get('/placeholder.svg', PlaceholderController::class)->name('placeholder');
 
 // Fallback redirect: any non-prefixed URL is sent to the default-locale version.
 // This catches direct hits to /about, /portfolio etc. that don't go through

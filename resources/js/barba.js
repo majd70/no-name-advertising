@@ -32,6 +32,7 @@ import * as contactAnim       from './animations/contact.js';
 
 import { initMarquees }       from './lib/marquee.js';
 import { initMagneticButtons } from './lib/magnetic.js';
+import { initImageFallback }  from './lib/img-fallback.js';
 
 const ANIMATIONS = {
     home:         homeAnim,
@@ -58,6 +59,7 @@ function runSectionInit(namespace, container) {
     // Cross-section helpers (marquees, magnetic buttons live on multiple pages).
     initMarquees(container);
     initMagneticButtons(container);
+    initImageFallback(container);   // Rebind onerror to newly injected images.
 }
 
 function runSectionCleanup() {

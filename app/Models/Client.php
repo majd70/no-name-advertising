@@ -32,8 +32,19 @@ class Client extends Model
         return $query->orderBy('order')->orderByDesc('id');
     }
 
-    public function logoUrl(): ?string
+    public function logoUrl(): string
     {
-        return $this->logo ? asset('storage/'.$this->logo) : null;
+        if ($this->logo) {
+            return str_starts_with($this->logo, 'http')
+                ? $this->logo
+                : asset('storage/'.$this->logo);
+        }
+
+        return route('placeholder', [
+            'label' => $this->name,
+            'w'     => 400,
+            'h'     => 160,
+            'tone'  => 'line',  // hairline border on white — reads as a logo card
+        ]);
     }
 }

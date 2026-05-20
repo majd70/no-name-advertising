@@ -10,7 +10,7 @@ return new class extends Migration {
         Schema::create('clients', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('logo');
+            $table->string('logo')->nullable();
             $table->string('website')->nullable();
             $table->unsignedInteger('order')->default(0)->index();
             $table->boolean('is_published')->default(true)->index();

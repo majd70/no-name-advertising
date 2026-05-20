@@ -24,6 +24,7 @@ import { initBarba } from './barba.js';
 import { initNavbar } from './lib/navbar.js';
 import { initMobileMenu } from './lib/mobile-menu.js';
 import { initScrollProgress } from './lib/scroll-progress.js';
+import { initImageFallback } from './lib/img-fallback.js';
 
 const prefersReducedMotion =
     typeof window !== 'undefined' &&
@@ -77,6 +78,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initScrollProgress();
     initNavbar();
     initMobileMenu();
+    initImageFallback();   // Bind onerror handler to every <img> on the page.
 
     // Splitting is global — wraps text in <span class="split-char"> spans.
     Splitting();

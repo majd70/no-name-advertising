@@ -30,9 +30,10 @@
     <section class="container-x grid lg:grid-cols-12 gap-10 pb-24">
         <div class="lg:col-span-5">
             <div class="aspect-[4/5] bg-[var(--color-soft)] overflow-hidden relative" data-anim-mask>
-                <img src="https://picsum.photos/seed/about-studio/900/1100"
-                     alt="Studio interior"
+                <img src="{{ route('placeholder', ['label' => 'Studio', 'w' => 900, 'h' => 1100]) }}"
+                     alt="{{ __('site.about.eyebrow') }} — {{ config('site.brand.name') }}"
                      loading="lazy" decoding="async"
+                     data-img-fallback
                      class="img-mono w-full h-full object-cover">
             </div>
         </div>

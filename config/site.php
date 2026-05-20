@@ -28,9 +28,10 @@ return [
             'ar' => 'استوديو إبداعي بلا اسم. أعمال لا تحتاج إلى تقديم.',
         ],
         // Path is relative to /public OR a URL. SVG inline preferred.
+        // All asset paths resolve via asset(); SVG files live in public/images/.
         'logo'      => 'images/logo.svg',
         'logo_dark' => 'images/logo-dark.svg',
-        'favicon'   => 'favicon.ico',
+        'favicon'   => 'favicon.ico',           // Laravel ships a default favicon.ico
     ],
 
     /*
@@ -89,7 +90,7 @@ return [
             'en' => 'A bilingual creative studio building brand systems, campaigns, films, and digital products. Based in Riyadh, working everywhere.',
             'ar' => 'استوديو إبداعي ثنائي اللغة يبني أنظمة العلامات والحملات والأفلام والمنتجات الرقمية. مقرنا الرياض، ونعمل في كل مكان.',
         ],
-        'og_image'   => 'images/og-default.jpg',
+        'og_image'   => 'images/og-default.svg',
         'twitter'    => '@nonameadvertising',
     ],
 

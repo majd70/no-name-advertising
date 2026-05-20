@@ -5,6 +5,10 @@ namespace Database\Seeders;
 use App\Models\Testimonial;
 use Illuminate\Database\Seeder;
 
+/**
+ * Image strategy: photo column left NULL. Testimonial::photoUrl() falls back
+ * to /placeholder.svg, labelled with the speaker's name.
+ */
 class TestimonialSeeder extends Seeder
 {
     public function run(): void
@@ -18,7 +22,7 @@ class TestimonialSeeder extends Seeder
                     'en' => 'No Name took our brand from a scattered set of assets to a single, confident voice. They are the rare studio that thinks like a strategist and ships like an engineer.',
                     'ar' => 'حوّل فريق نو نيم علامتنا من مجموعة مبعثرة من الأصول إلى صوت واحد واثق. هم الاستوديو النادر الذي يفكر كاستراتيجي ويُسلّم كمهندس.',
                 ],
-                'photo' => 'https://picsum.photos/seed/marwan/300/300',
+                'photo' => null,
                 'order' => 1,
             ],
             [
@@ -29,7 +33,7 @@ class TestimonialSeeder extends Seeder
                     'en' => 'The campaign performed beyond every benchmark we set. More importantly, it actually looked like us.',
                     'ar' => 'تجاوزت الحملة كل المعايير التي وضعناها، والأهم من ذلك أنها بدت كأنها تشبهنا فعلًا.',
                 ],
-                'photo' => 'https://picsum.photos/seed/sara/300/300',
+                'photo' => null,
                 'order' => 2,
             ],
             [
@@ -40,7 +44,7 @@ class TestimonialSeeder extends Seeder
                     'en' => 'A six-week engagement that re-shaped how we present our work for the next decade.',
                     'ar' => 'ارتباط من ستة أسابيع أعاد تشكيل طريقة عرضنا لأعمالنا للعقد القادم.',
                 ],
-                'photo' => 'https://picsum.photos/seed/daniel/300/300',
+                'photo' => null,
                 'order' => 3,
             ],
             [
@@ -51,13 +55,12 @@ class TestimonialSeeder extends Seeder
                     'en' => 'They listen first, then deliver. Both qualities are rare. Together, they are unmatched.',
                     'ar' => 'يستمعون أولًا، ثم يُسلّمون. كلتا الصفتين نادرتان، ومعًا لا مثيل لهما.',
                 ],
-                'photo' => 'https://picsum.photos/seed/hana/300/300',
+                'photo' => null,
                 'order' => 4,
             ],
         ];
 
         foreach ($items as $item) {
-            // Match by english name to keep idempotent re-seeding.
             Testimonial::updateOrCreate(
                 ['name->en' => $item['name']['en']],
                 $item

@@ -39,8 +39,15 @@ class TeamMember extends Model
         return $query->orderBy('order')->orderByDesc('id');
     }
 
-    public function photoUrl(): ?string
+    public function photoUrl(): string
     {
-        return $this->photo ? asset('storage/'.$this->photo) : null;
+        if ($this->photo) {
+            return str_starts_with($this->photo, 'http')
+                ? $this->photo
+                : asset('storage/'.$this->photo);
+        }
+
+        $label = $this->getTranslation('name', app()->getLocale(), false) ?: 'Team';
+        return route('placeholder', ['label' => $label, 'w' => 900, 'h' => 1100]);
     }
 }

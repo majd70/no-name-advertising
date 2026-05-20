@@ -5,6 +5,14 @@ namespace Database\Seeders;
 use App\Models\PortfolioItem;
 use Illuminate\Database\Seeder;
 
+/**
+ * Image strategy:
+ *   - cover_image / images columns are left NULL on seed.
+ *   - PortfolioItem::coverUrl() / galleryUrls() auto-generate a clean B&W
+ *     SVG placeholder labelled with the item title.
+ *   - Drop real images into public/storage/portfolio/<file>.jpg and set the
+ *     column to that relative path to override the placeholder.
+ */
 class PortfolioSeeder extends Seeder
 {
     public function run(): void
@@ -17,12 +25,8 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'branding',
                 'client_name' => 'Aurora Capital',
                 'year'        => 2025,
-                'cover_image' => 'https://picsum.photos/seed/aurora/1600/1100',
-                'images'      => [
-                    'https://picsum.photos/seed/aurora-1/1600/1100',
-                    'https://picsum.photos/seed/aurora-2/1600/1100',
-                    'https://picsum.photos/seed/aurora-3/1600/1100',
-                ],
+                'cover_image' => null,
+                'images'      => null,
                 'link'        => null,
                 'order'       => 1,
             ],
@@ -33,11 +37,8 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'campaign',
                 'client_name' => 'MIRA Cosmetics',
                 'year'        => 2025,
-                'cover_image' => 'https://picsum.photos/seed/mira/1600/1100',
-                'images'      => [
-                    'https://picsum.photos/seed/mira-1/1600/1100',
-                    'https://picsum.photos/seed/mira-2/1600/1100',
-                ],
+                'cover_image' => null,
+                'images'      => null,
                 'link'        => null,
                 'order'       => 2,
             ],
@@ -48,11 +49,8 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'web',
                 'client_name' => 'ARQ Studio',
                 'year'        => 2024,
-                'cover_image' => 'https://picsum.photos/seed/arq/1600/1100',
-                'images'      => [
-                    'https://picsum.photos/seed/arq-1/1600/1100',
-                    'https://picsum.photos/seed/arq-2/1600/1100',
-                ],
+                'cover_image' => null,
+                'images'      => null,
                 'link'        => 'https://arq.example',
                 'order'       => 3,
             ],
@@ -63,10 +61,8 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'film',
                 'client_name' => 'NOOR Parfums',
                 'year'        => 2024,
-                'cover_image' => 'https://picsum.photos/seed/noor/1600/1100',
-                'images'      => [
-                    'https://picsum.photos/seed/noor-1/1600/1100',
-                ],
+                'cover_image' => null,
+                'images'      => null,
                 'link'        => null,
                 'order'       => 4,
             ],
@@ -77,11 +73,8 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'branding',
                 'client_name' => 'Plinth Co.',
                 'year'        => 2024,
-                'cover_image' => 'https://picsum.photos/seed/plinth/1600/1100',
-                'images'      => [
-                    'https://picsum.photos/seed/plinth-1/1600/1100',
-                    'https://picsum.photos/seed/plinth-2/1600/1100',
-                ],
+                'cover_image' => null,
+                'images'      => null,
                 'link'        => null,
                 'order'       => 5,
             ],
@@ -92,10 +85,8 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'campaign',
                 'client_name' => 'Okean Foundation',
                 'year'        => 2023,
-                'cover_image' => 'https://picsum.photos/seed/okean/1600/1100',
-                'images'      => [
-                    'https://picsum.photos/seed/okean-1/1600/1100',
-                ],
+                'cover_image' => null,
+                'images'      => null,
                 'link'        => null,
                 'order'       => 6,
             ],
@@ -106,10 +97,8 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'web',
                 'client_name' => 'Halcyon Hotels',
                 'year'        => 2023,
-                'cover_image' => 'https://picsum.photos/seed/halcyon/1600/1100',
-                'images'      => [
-                    'https://picsum.photos/seed/halcyon-1/1600/1100',
-                ],
+                'cover_image' => null,
+                'images'      => null,
                 'link'        => 'https://halcyon.example',
                 'order'       => 7,
             ],
@@ -120,10 +109,8 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'film',
                 'client_name' => 'Monolith Industrial',
                 'year'        => 2023,
-                'cover_image' => 'https://picsum.photos/seed/monolith/1600/1100',
-                'images'      => [
-                    'https://picsum.photos/seed/monolith-1/1600/1100',
-                ],
+                'cover_image' => null,
+                'images'      => null,
                 'link'        => null,
                 'order'       => 8,
             ],

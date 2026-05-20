@@ -5,6 +5,13 @@ namespace Database\Seeders;
 use App\Models\TeamMember;
 use Illuminate\Database\Seeder;
 
+/**
+ * Image strategy: photo column left NULL. TeamMember::photoUrl() falls back
+ * to the local /placeholder.svg route, labelled with the member's name.
+ *
+ * Drop real headshots into public/storage/team/<file>.jpg and set the photo
+ * column to that relative path to override the placeholder.
+ */
 class TeamSeeder extends Seeder
 {
     public function run(): void
@@ -15,7 +22,7 @@ class TeamSeeder extends Seeder
                 'name'  => ['en' => 'Layla Haddad',   'ar' => 'ليلى حداد'],
                 'role'  => ['en' => 'Founder & Creative Director', 'ar' => 'المؤسسة والمديرة الإبداعية'],
                 'bio'   => ['en' => 'Twelve years building brand systems for fashion, hospitality, and cultural institutions across the MENA region.', 'ar' => 'اثنا عشر عامًا في بناء أنظمة العلامات للأزياء والضيافة والمؤسسات الثقافية في منطقة الشرق الأوسط وشمال أفريقيا.'],
-                'photo' => 'https://picsum.photos/seed/layla/900/1100',
+                'photo' => null,
                 'social_links' => [
                     'linkedin'  => 'https://linkedin.com/in/layla',
                     'instagram' => 'https://instagram.com/layla',
@@ -28,7 +35,7 @@ class TeamSeeder extends Seeder
                 'name'  => ['en' => 'Omar Saif', 'ar' => 'عمر سيف'],
                 'role'  => ['en' => 'Head of Strategy', 'ar' => 'رئيس قسم الاستراتيجية'],
                 'bio'   => ['en' => 'Behavioural strategist with a background in cultural research and brand positioning.', 'ar' => 'استراتيجي سلوكي بخلفية في البحث الثقافي وتموضع العلامات.'],
-                'photo' => 'https://picsum.photos/seed/omar/900/1100',
+                'photo' => null,
                 'social_links' => [
                     'linkedin' => 'https://linkedin.com/in/omar',
                     'x'        => 'https://x.com/omar',
@@ -40,7 +47,7 @@ class TeamSeeder extends Seeder
                 'name'  => ['en' => 'Nour Fares', 'ar' => 'نور فارس'],
                 'role'  => ['en' => 'Design Lead', 'ar' => 'قائدة التصميم'],
                 'bio'   => ['en' => 'Type-obsessed designer working at the intersection of editorial and motion.', 'ar' => 'مصمّمة مولعة بالطباعة، تعمل عند تقاطع التحرير والحركة.'],
-                'photo' => 'https://picsum.photos/seed/nour/900/1100',
+                'photo' => null,
                 'social_links' => [
                     'instagram' => 'https://instagram.com/nour',
                     'behance'   => 'https://behance.net/nour',
@@ -52,7 +59,7 @@ class TeamSeeder extends Seeder
                 'name'  => ['en' => 'Rami Khoury', 'ar' => 'رامي خوري'],
                 'role'  => ['en' => 'Motion & 3D Director', 'ar' => 'مدير الحركة والثلاثي الأبعاد'],
                 'bio'   => ['en' => 'Director and animator with credits across feature films, brand films, and music videos.', 'ar' => 'مخرج ورسّام متحرّك بأعمال تشمل الأفلام الطويلة وأفلام العلامات والفيديو الموسيقي.'],
-                'photo' => 'https://picsum.photos/seed/rami/900/1100',
+                'photo' => null,
                 'social_links' => [
                     'instagram' => 'https://instagram.com/rami',
                     'dribbble'  => 'https://dribbble.com/rami',
@@ -64,7 +71,7 @@ class TeamSeeder extends Seeder
                 'name'  => ['en' => 'Dana Ali', 'ar' => 'دانة علي'],
                 'role'  => ['en' => 'Account Director', 'ar' => 'مديرة الحسابات'],
                 'bio'   => ['en' => 'Bilingual client partner managing engagements from Riyadh to London.', 'ar' => 'شريكة عملاء ثنائية اللغة تدير ارتباطات من الرياض إلى لندن.'],
-                'photo' => 'https://picsum.photos/seed/dana/900/1100',
+                'photo' => null,
                 'social_links' => [
                     'linkedin' => 'https://linkedin.com/in/dana',
                     'email'    => 'dana@nonameadvertising.test',
@@ -76,7 +83,7 @@ class TeamSeeder extends Seeder
                 'name'  => ['en' => 'Youssef Mansour', 'ar' => 'يوسف منصور'],
                 'role'  => ['en' => 'Technical Director', 'ar' => 'المدير التقني'],
                 'bio'   => ['en' => 'Front-end engineer building production-grade interactive experiences.', 'ar' => 'مهندس واجهات أمامية يبني تجارب تفاعلية عالية الجودة.'],
-                'photo' => 'https://picsum.photos/seed/youssef/900/1100',
+                'photo' => null,
                 'social_links' => [
                     'linkedin' => 'https://linkedin.com/in/youssef',
                     'x'        => 'https://x.com/youssef',
