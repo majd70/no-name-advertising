@@ -13,13 +13,13 @@
 @endphp
 
 <header id="site-navbar"
-        class="fixed top-0 inset-x-0 z-[100] transition-all duration-500"
+        class="fixed top-0 inset-x-0 z-[100] bg-white/80 backdrop-blur-md transition-all duration-300 ease-out"
         data-navbar>
 
     {{-- Hairline divider revealed on scroll --}}
-    <div class="absolute inset-x-0 bottom-0 h-px bg-[var(--color-line)] opacity-0 transition-opacity duration-500" data-navbar-border></div>
+    <div class="absolute inset-x-0 bottom-0 h-px bg-[var(--color-line)] opacity-0 transition-opacity duration-300" data-navbar-border></div>
 
-    <nav class="container-x flex items-center justify-between py-5 lg:py-7" aria-label="{{ __('site.nav.menu') }}">
+    <nav class="container-x flex items-center justify-between py-5 lg:py-7 transition-[padding] duration-300 ease-out" aria-label="{{ __('site.nav.menu') }}" data-navbar-inner>
         {{-- Logo (text-only mark — replace with SVG in public/images/logo.svg) --}}
         <a href="{{ route('home') }}" class="font-display font-extrabold tracking-tight text-xl lg:text-2xl leading-none">
             {{ config('site.brand.short') }}<span aria-hidden="true">.</span>
