@@ -33,7 +33,15 @@ Route::group([
     Route::get('/portfolio',    [PageController::class, 'portfolio'])->name('portfolio');
     Route::get('/team',         [PageController::class, 'team'])->name('team');
     Route::get('/clients',      [PageController::class, 'clients'])->name('clients');
-    Route::get('/testimonials', [PageController::class, 'testimonials'])->name('testimonials');
+
+    // The standalone Testimonials page was merged into /clients. Keep the
+    // route NAME so any existing route('testimonials') call (lang switcher,
+    // sitemap, external links) still resolves — but redirect visits to
+    // the clients page anchored at the testimonials section.
+    Route::get('/testimonials', function () {
+        return redirect(route('clients').'#testimonials');
+    })->name('testimonials');
+
     Route::get('/contact',      [PageController::class, 'contact'])->name('contact');
 
     // Contact form POST is rate-limited: 5 submissions per hour per IP.

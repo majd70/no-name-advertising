@@ -1,11 +1,11 @@
 @php
+    // Testimonials merged into /clients — see navbar.blade.php.
     $navItems = [
         ['name' => 'home', 'route' => 'home'],
         ['name' => 'about', 'route' => 'about'],
         ['name' => 'portfolio', 'route' => 'portfolio'],
         ['name' => 'team', 'route' => 'team'],
         ['name' => 'clients', 'route' => 'clients'],
-        ['name' => 'testimonials', 'route' => 'testimonials'],
         ['name' => 'contact', 'route' => 'contact'],
     ];
 @endphp

@@ -16,7 +16,7 @@
         <div class="lg:col-span-3 space-y-4">
             <h3 class="eyebrow text-white/50">{{ __('site.footer.navigation') }}</h3>
             <ul class="space-y-2 text-base">
-                @foreach(['home','about','portfolio','team','clients','testimonials','contact'] as $r)
+                @foreach(['home','about','portfolio','team','clients','contact'] as $r)
                     <li>
                         <a href="{{ route($r) }}"
                            data-nav-link data-route="{{ $r }}"

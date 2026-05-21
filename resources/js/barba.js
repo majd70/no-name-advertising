@@ -37,7 +37,6 @@ import * as aboutAnim         from './animations/about.js';
 import * as portfolioAnim     from './animations/portfolio.js';
 import * as teamAnim          from './animations/team.js';
 import * as clientsAnim       from './animations/clients.js';
-import * as testimonialsAnim  from './animations/testimonials.js';
 import * as contactAnim       from './animations/contact.js';
 
 import { initMarquees }       from './lib/marquee.js';
@@ -49,13 +48,12 @@ import { initScramble }       from './lib/scramble.js';
 import { initSparkles }       from './lib/sparkles.js';
 
 const ANIMATIONS = {
-    home:         homeAnim,
-    about:        aboutAnim,
-    portfolio:    portfolioAnim,
-    team:         teamAnim,
-    clients:      clientsAnim,
-    testimonials: testimonialsAnim,
-    contact:      contactAnim,
+    home:      homeAnim,
+    about:     aboutAnim,
+    portfolio: portfolioAnim,
+    team:      teamAnim,
+    clients:   clientsAnim,
+    contact:   contactAnim,
 };
 
 let activeCleanup = null;

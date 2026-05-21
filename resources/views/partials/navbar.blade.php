@@ -1,13 +1,14 @@
 @php
     /** @var string $currentRoute */
     $currentRoute = request()->route()?->getName();
+    // Testimonials section was merged into the Clients page, so it no
+    // longer needs its own top-level nav slot.
     $navItems = [
         ['name' => 'home',         'route' => 'home'],
         ['name' => 'about',        'route' => 'about'],
         ['name' => 'portfolio',    'route' => 'portfolio'],
         ['name' => 'team',         'route' => 'team'],
         ['name' => 'clients',      'route' => 'clients'],
-        ['name' => 'testimonials', 'route' => 'testimonials'],
         ['name' => 'contact',      'route' => 'contact'],
     ];
 @endphp

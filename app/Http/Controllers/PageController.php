@@ -100,22 +100,15 @@ class PageController extends Controller
 
     public function clients()
     {
+        // Testimonials now live on the /clients page (the standalone
+        // /testimonials route was retired and redirects here), so this
+        // view needs both collections.
         return view('sections.clients', [
-            'clients' => Client::published()->ordered()->get(),
+            'clients'      => Client::published()->ordered()->get(),
+            'testimonials' => Testimonial::published()->ordered()->get(),
             'meta' => [
                 'title'       => __('site.meta.clients_title'),
                 'description' => __('site.meta.clients_description'),
-            ],
-        ]);
-    }
-
-    public function testimonials()
-    {
-        return view('sections.testimonials', [
-            'testimonials' => Testimonial::published()->ordered()->get(),
-            'meta' => [
-                'title'       => __('site.meta.testimonials_title'),
-                'description' => __('site.meta.testimonials_description'),
             ],
         ]);
     }
