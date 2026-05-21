@@ -199,11 +199,11 @@
                          eases to full colour on hover (premium "trusted by"
                          treatment). --}}
                     <a href="{{ $client?->website ?: '#' }}" target="_blank" rel="noopener"
-                       class="trusted-logo flex items-center justify-center h-24 lg:h-28 px-4">
+                       class="trusted-logo flex items-center justify-center h-32 lg:h-40 px-3">
                         <img src="{{ asset('storage/' . $logo['file']) }}"
                              alt="{{ $logo['name'] }} logo"
                              loading="lazy" decoding="async"
-                             class="max-h-full w-auto max-w-[180px] lg:max-w-[200px] object-contain">
+                             class="max-h-full w-auto max-w-[220px] lg:max-w-[260px] object-contain">
                     </a>
                 @endforeach
             </div>

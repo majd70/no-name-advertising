@@ -141,6 +141,139 @@
 }
 
 /* =========================================================
+   360° product viewer — image-sequence player driven by
+   lib/spin360.js. The viewer keeps a fixed aspect-ratio stage
+   so layout doesn't jump as frames swap, and disables native
+   gestures (text-select / image-drag) on the spinning surface.
+   ========================================================= */
+.spin360 {
+    position: relative;
+    width: 100%;
+    max-width: 880px;
+    margin-inline: auto;
+}
+.spin360__stage {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: var(--color-soft);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    /* Soft inner ring + a small drop shadow so the stage reads as
+       a mounted display window rather than a flat tile. */
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+        0 18px 50px -28px rgba(0, 0, 0, 0.22);
+    /* On touch, the browser should let our handlers manage horizontal
+       motion (we explicitly preventDefault inside touchmove). */
+    touch-action: pan-y;
+}
+.spin360__stage.is-dragging { cursor: grabbing; }
+.spin360__stage.is-loading .spin360__frame.is-active { opacity: 0.4; }
+
+/* Frame stack — all 24 frames sit on top of each other; only the one
+   with .is-active is visible. A short opacity crossfade (110ms) blends
+   adjacent frames during the swap, producing a motion-blur-like blur
+   that masks the 15°-per-frame jumps and makes the rotation read as
+   one continuous merged image. During fast drags this also acts as
+   subtle motion smoothing — the eye sees a soft tween rather than a
+   discrete photo swap. */
+.spin360__frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.11s linear;
+    will-change: opacity;
+}
+.spin360__frame.is-active {
+    opacity: 1;
+}
+
+/* Drag-to-rotate hint — bottom-centre pill with a circular-arrow
+   glyph. Fades out the first time the user grabs the stage. */
+.spin360__hint {
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.86);
+    color: var(--color-ink);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+    transition: opacity 0.5s var(--ease-power), transform 0.5s var(--ease-power);
+}
+.spin360__hint.is-hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+}
+.spin360__hint svg {
+    width: 14px;
+    height: 14px;
+    /* Slow continuous wobble so the hint feels alive. */
+    animation: spin360HintNudge 2.4s ease-in-out infinite;
+}
+@keyframes spin360HintNudge {
+    0%, 100% { transform: rotate(-12deg); }
+    50%      { transform: rotate(12deg);  }
+}
+
+/* Loader overlay — covers the stage while frames preload. */
+.spin360__loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(6px);
+    color: var(--color-ink);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: opacity 0.4s var(--ease-power);
+}
+.spin360__loader.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+.spin360__loader::before {
+    content: '';
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.12);
+    border-top-color: var(--color-ink);
+    animation: spin360LoaderSpin 0.85s linear infinite;
+}
+@keyframes spin360LoaderSpin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spin360__hint svg { animation: none; }
+}
+
+/* =========================================================
    Trusted-by logos — full colour at all times, with a soft
    dim by default that lifts to full opacity + a tiny scale
    on hover. Used on the home page strip.

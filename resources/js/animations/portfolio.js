@@ -11,6 +11,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Flip } from 'gsap/Flip';
 import GLightbox from 'glightbox';
 import 'glightbox/dist/css/glightbox.min.css';
+import { initSpin360 } from '../lib/spin360.js';
 
 gsap.registerPlugin(Flip);
 
@@ -87,6 +88,11 @@ export function init(container) {
         openEffect: 'fade',
         closeEffect: 'fade',
     });
+
+    // 360° spinner — initialise any [data-spin360] viewers in the new
+    // container. The lib internally guards against double-binding so a
+    // Barba re-enter on the same page won't double-attach handlers.
+    initSpin360(root);
 
     return () => {
         ctx.revert();

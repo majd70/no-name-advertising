@@ -44,10 +44,15 @@ return [
     ],
 
     'portfolio' => [
-        'eyebrow' => 'Selected work',
-        'title'   => 'Built with care, shipped on time.',
-        'cta'     => 'Open project',
-        'empty'   => 'No projects in this category yet.',
+        'eyebrow'       => 'Selected work',
+        'title'         => 'Built with care, shipped on time.',
+        'cta'           => 'Open project',
+        'empty'         => 'No projects in this category yet.',
+        'spin_eyebrow'  => '360° view',
+        'spin_title'    => 'Spin it, every angle.',
+        'spin_lead'     => 'A real product, photographed in 24 frames around a full rotation. Drag to inspect every side — or just let it spin.',
+        'spin_hint'     => 'Drag to rotate',
+        'spin_alt'      => 'Branded paper cup product photography — 360° rotation frame',
     ],
 
     'team' => [

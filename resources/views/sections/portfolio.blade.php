@@ -68,5 +68,47 @@
         @endif
     </section>
 
+    {{-- ───────────── 360° PRODUCT VIEW ─────────────
+         Interactive image-sequence viewer. Drag (mouse) or swipe
+         (touch) to rotate. Auto-rotates on viewport entry; pauses
+         while the user grabs the stage; resumes after a few seconds
+         of inactivity. Powered by lib/spin360.js. --}}
+    <section class="container-x section">
+        <div class="max-w-3xl mb-10">
+            <p class="eyebrow" data-anim-scramble>{{ __('site.portfolio.spin_eyebrow') }}</p>
+            <h2 class="display text-4xl lg:text-6xl mt-3">{{ __('site.portfolio.spin_title') }}</h2>
+            <p class="mt-6 text-lg text-[var(--color-mute)]" data-anim-words>
+                {{ __('site.portfolio.spin_lead') }}
+            </p>
+        </div>
+
+        <div class="spin360"
+             data-spin360
+             data-spin360-base="{{ asset('storage/360/') }}/"
+             data-spin360-pattern="frame_{NN}_{DDD}deg.png"
+             data-spin360-frames="24">
+            <div class="spin360__stage" data-spin360-stage>
+                <img data-spin360-img
+                     src="{{ asset('storage/360/frame_01_000deg.png') }}"
+                     alt="{{ __('site.portfolio.spin_alt') }}"
+                     draggable="false">
+
+                {{-- Drag-to-rotate hint --}}
+                <div class="spin360__hint" data-spin360-hint>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 3-6.7"/>
+                        <polyline points="3 4 3 8 7 8"/>
+                    </svg>
+                    <span>{{ __('site.portfolio.spin_hint') }}</span>
+                </div>
+
+                {{-- Preload overlay — visible until all 24 frames are cached --}}
+                <div class="spin360__loader" data-spin360-loader>
+                    <span data-spin360-progress>0%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
 </div>
 @endsection
