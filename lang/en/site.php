@@ -16,12 +16,19 @@ return [
     ],
 
     'hero' => [
-        'eyebrow'  => 'Riyadh — Worldwide',
-        'headline' => 'A creative studio without a name.',
-        'sub'      => 'Brand systems, campaigns, films and digital products for ambitious teams.',
-        'cta'      => 'See our work',
-        'scroll'   => 'Scroll',
-        'marquee'  => 'Branding · Campaign · Web · Film · Strategy · Identity ·',
+        'eyebrow'       => 'Riyadh — Worldwide',
+        'headline'      => 'A creative studio without a name.',
+        'sub'           => 'Brand systems, campaigns, films and digital products for ambitious teams.',
+        'cta'           => 'See our work',
+        'cta_primary'   => 'Start a project',
+        'cta_secondary' => 'View work',
+        'scroll'        => 'Scroll',
+        'marquee'       => 'Branding · Campaign · Web · Film · Strategy · Identity ·',
+        'signature'     => [
+            'serial'  => 'N° / 01',
+            'coords'  => '24.71°N · 46.67°E',
+            'estd'    => 'Est. 2025',
+        ],
     ],
 
     'about' => [

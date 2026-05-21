@@ -26,14 +26,15 @@
         </a>
 
         {{-- Desktop nav --}}
-        <ul class="hidden lg:flex items-center gap-8 text-sm" data-nav-list>
+        <ul class="hidden lg:flex items-center gap-10 text-sm" data-nav-list>
             @foreach($navItems as $item)
                 <li>
                     <a href="{{ route($item['route']) }}"
                        data-nav-link
                        data-route="{{ $item['route'] }}"
-                       class="magnetic-soft relative inline-flex items-center pb-1 transition-colors hover:text-[var(--color-ink)] {{ $currentRoute === $item['route'] ? 'is-active' : 'text-[var(--color-mute)]' }}">
-                        <span>{{ __('site.nav.'.$item['name']) }}</span>
+                       class="magnetic-soft nav-link relative inline-flex items-center pb-1 hover:text-[var(--color-ink)] {{ $currentRoute === $item['route'] ? 'is-active' : 'text-[var(--color-mute)]' }}">
+                        <span class="nav-link__dot" aria-hidden="true"></span>
+                        <span class="nav-link__label">{{ __('site.nav.'.$item['name']) }}</span>
                         <span class="nav-underline pointer-events-none absolute inset-x-0 -bottom-0.5 h-px origin-{{ app()->getLocale() === 'ar' ? 'right' : 'left' }} bg-current"></span>
                     </a>
                 </li>

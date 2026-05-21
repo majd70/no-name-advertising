@@ -8,7 +8,7 @@
          which animation path to run (grid floats vs slider crossfade).
          Toggle modes with ?hero=grid or ?hero=slider, or set the persistent
          default in config/site.php hero_showcase.mode. --}}
-    <section class="container-x relative min-h-[92vh] flex flex-col justify-center"
+    <section class="container-x relative min-h-[88vh] lg:min-h-[92vh] flex flex-col justify-center hero-shell"
              data-hero
              data-hero-mode="{{ $heroMode }}">
 
@@ -22,25 +22,46 @@
         @endif
 
         {{-- Text content stays the focal point. Constrained width on
-             desktop so it never collides with the showcase on the right. --}}
-        <div class="relative z-10 max-w-full md:max-w-[58%] lg:max-w-[54%]">
-            <p class="eyebrow" data-hero-eyebrow data-anim-scramble>{{ __('site.hero.eyebrow') }}</p>
+             desktop so it never collides with the showcase on the right.
+             Slightly looser on lg to let the headline breathe just enough,
+             but tight enough that the gap to the collage feels intentional. --}}
+        <div class="relative z-10 max-w-full md:max-w-[58%] lg:max-w-[52%]">
+            <p class="eyebrow flex items-center gap-3" data-hero-eyebrow data-anim-scramble>
+                <span class="hero-eyebrow__dot" aria-hidden="true"></span>
+                <span>{{ __('site.hero.eyebrow') }}</span>
+            </p>
 
-            <h1 class="display mt-4 split-reveal" data-splitting data-hero-headline>
+            <h1 class="display hero-headline mt-5 split-reveal" data-splitting data-hero-headline>
                 {{ __('site.hero.headline') }}
             </h1>
 
-            <p class="mt-8 max-w-xl text-lg text-[var(--color-mute)]" data-hero-sub data-anim-words>
+            <p class="hero-sub mt-7 max-w-xl text-lg lg:text-xl leading-relaxed" data-hero-sub data-anim-words>
                 {{ __('site.hero.sub') }}
             </p>
 
-            <div class="mt-10 flex items-center gap-6">
+            <div class="mt-9 lg:mt-10 flex flex-wrap items-center gap-3 lg:gap-4">
+                {{-- Primary CTA: ink-filled pill, magnetic + shine on hover. --}}
+                <a href="{{ route('contact') }}"
+                   data-nav-link data-route="contact"
+                   class="btn-hero btn-hero--primary magnetic">
+                    <span class="btn-hero__label">{{ __('site.hero.cta_primary') }}</span>
+                    <span class="btn-hero__arrow rtl:rotate-180" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M13 5l7 7-7 7"/>
+                        </svg>
+                    </span>
+                </a>
+
+                {{-- Secondary CTA: ghost / outlined pill, fills on hover. --}}
                 <a href="{{ route('portfolio') }}"
                    data-nav-link data-route="portfolio"
-                   class="magnetic inline-flex items-center gap-3 rounded-full bg-[var(--color-ink)] text-[var(--color-paper)] px-6 py-3 text-sm tracking-wider uppercase font-semibold hover:bg-[var(--color-coal)] transition-colors"
-                  >
-                    <span>{{ __('site.hero.cta') }}</span>
-                    <span aria-hidden="true" class="rtl:rotate-180">→</span>
+                   class="btn-hero btn-hero--ghost magnetic-soft">
+                    <span class="btn-hero__label">{{ __('site.hero.cta_secondary') }}</span>
+                    <span class="btn-hero__arrow rtl:rotate-180" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M13 5l7 7-7 7"/>
+                        </svg>
+                    </span>
                 </a>
             </div>
         </div>
@@ -51,19 +72,21 @@
         @endif
 
         {{-- Parallax background pattern (very subtle dot grid) --}}
-        <div class="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]" data-hero-parallax>
+        <div class="pointer-events-none absolute inset-0 -z-10 opacity-[0.05]" data-hero-parallax>
             <div class="absolute inset-0" style="background-image: radial-gradient(currentColor 1px, transparent 1px); background-size: 28px 28px;"></div>
         </div>
 
-        {{-- Ambient FX layer — meteors, drifting dust, breathing aurora,
-             smoke wisps drifting from the text side toward the imagery.
-             Populated by lib/hero-fx.js; sits BEHIND the headline but ABOVE
-             the dot grid so the streaks read against the page background. --}}
+        {{-- Grain + radial glow — finest film texture + a soft warmth pool
+             behind the headline. Both pure CSS, no JS, no extra requests. --}}
+        <div class="hero-grain pointer-events-none absolute inset-0 -z-[8]" aria-hidden="true"></div>
+        <div class="hero-glow pointer-events-none absolute inset-0 -z-[9]" aria-hidden="true"></div>
+
+        {{-- Ambient FX layer — drifting dust, breathing aurora, smoke wisps
+             from the text side toward the imagery. Populated by
+             lib/hero-fx.js; sits BEHIND the headline but ABOVE the dot grid. --}}
         <div class="hero-fx pointer-events-none absolute inset-0 -z-[5] overflow-hidden" data-hero-fx aria-hidden="true">
             <div class="hero-fx__aurora absolute inset-0"></div>
-            {{-- Dense static fog anchored behind the text side. Pulses and
-                 elongates toward the imagery, giving the drifting wisps a
-                 visible "source". --}}
+            {{-- Dense static fog anchored behind the text side. --}}
             <div class="hero-fx__fog-source absolute inset-0"></div>
             <div class="hero-fx__smoke absolute inset-0" data-hero-fx-smoke></div>
             <div class="hero-fx__dust absolute inset-0" data-hero-fx-dust></div>

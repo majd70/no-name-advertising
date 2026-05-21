@@ -142,6 +142,275 @@
 }
 
 /* =========================================================
+   Hero — text-side polish: eyebrow dot, headline rhythm,
+   paragraph contrast, primary + ghost CTA buttons, editorial
+   signature mark, grain & glow backgrounds. All B&W, all
+   GPU-friendly transforms / opacity.
+   ========================================================= */
+
+/* Hero shell — establishes a small stacking context + holds the
+   signature mark anchored on the far edge. */
+.hero-shell {
+    isolation: isolate;
+}
+
+/* Eyebrow dot — a small filled circle that breathes alongside the
+   "Riyadh — Worldwide" label. Tiny but turns a flat label into
+   something that feels alive. */
+.hero-eyebrow__dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--color-ink);
+    animation: heroDotBreathe 2.6s ease-in-out infinite;
+}
+html.is-dark .hero-eyebrow__dot { background: var(--color-paper); }
+@keyframes heroDotBreathe {
+    0%, 100% { transform: scale(1);   opacity: 0.55; }
+    50%      { transform: scale(1.35); opacity: 1; }
+}
+
+/* Headline rhythm — a touch tighter so the column reads as a single
+   confident block rather than four orphan lines. */
+.hero-headline {
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+}
+html[lang='ar'] .hero-headline,
+html[dir='rtl'] .hero-headline {
+    line-height: 1.05;
+    letter-spacing: 0;
+}
+
+/* Hero paragraph — darker than the default mute grey so it reads
+   as confident copy, not metadata. We use rgba on ink so it adapts
+   to the page colour scheme without needing extra dark-mode rules. */
+.hero-sub {
+    color: rgba(15, 15, 15, 0.78);
+}
+html.is-dark .hero-sub {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* =========================================================
+   Premium hero buttons — primary (filled ink) + ghost.
+   Magnetic class is bound by lib/magnetic.js; the inner spans
+   handle the shine, label translate, and arrow slide.
+   ========================================================= */
+.btn-hero {
+    --btn-pad-y: 0.95rem;
+    --btn-pad-x: 1.6rem;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: var(--btn-pad-y) var(--btn-pad-x);
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: 1;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+        transform 0.5s var(--ease-power),
+        box-shadow 0.5s var(--ease-power),
+        color 0.4s var(--ease-power);
+    will-change: transform;
+}
+.btn-hero__label {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    transition: transform 0.5s var(--ease-power);
+}
+.btn-hero__arrow {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.5s var(--ease-power);
+}
+.btn-hero:hover .btn-hero__arrow { transform: translateX(3px); }
+html[dir='rtl'] .btn-hero:hover .btn-hero__arrow { transform: translateX(-3px); }
+
+/* Primary — ink fill, paper text. A second pill scales in from the
+   center on hover (lighter ink), giving the button a "fill wipe"
+   feel instead of a flat colour transition. */
+.btn-hero--primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.08),
+        0 12px 30px -16px rgba(0, 0, 0, 0.45);
+}
+.btn-hero--primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-coal);
+    transform: scale(0);
+    transform-origin: center;
+    transition: transform 0.55s var(--ease-expo);
+    z-index: 0;
+}
+.btn-hero--primary:hover::before { transform: scale(1.05); }
+.btn-hero--primary:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.1),
+        0 24px 50px -22px rgba(0, 0, 0, 0.5);
+}
+
+/* Ghost — outlined hairline that ink-fills on hover.
+   Uses currentColor so it picks up text colour on either bg. */
+.btn-hero--ghost {
+    background: transparent;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+html.is-dark .btn-hero--ghost {
+    color: var(--color-paper);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.btn-hero--ghost::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-ink);
+    transform: scale(0);
+    transform-origin: center;
+    transition: transform 0.55s var(--ease-expo);
+    z-index: 0;
+}
+html.is-dark .btn-hero--ghost::before { background: var(--color-paper); }
+.btn-hero--ghost:hover {
+    color: var(--color-paper);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+    transform: translateY(-2px);
+}
+html.is-dark .btn-hero--ghost:hover {
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-paper);
+}
+.btn-hero--ghost:hover::before { transform: scale(1.05); }
+
+/* =========================================================
+   Editorial signature mark — a thin rotated stack on the
+   outer hero edge with serial / coordinates / year.
+   The kind of detail you'd see in a printed magazine spread.
+   ========================================================= */
+.hero-signature {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 1.25rem;
+    transform: translateY(-50%) rotate(90deg);
+    transform-origin: center;
+    z-index: 5;
+    align-items: center;
+    gap: 0.9rem;
+    pointer-events: none;
+    user-select: none;
+    color: var(--color-mute);
+    font-size: 0.65rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+html[dir='rtl'] .hero-signature {
+    inset-inline-end: auto;
+    inset-inline-start: 1.25rem;
+    transform: translateY(-50%) rotate(-90deg);
+}
+.hero-signature__line {
+    width: 32px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.35;
+}
+.hero-signature__stack {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.hero-signature__sep {
+    opacity: 0.4;
+    transform: scale(0.9);
+}
+/* Subtle continuous breath — the whole mark gently changes opacity
+   so the reader registers it without it ever begging for attention. */
+.hero-signature__stack { animation: heroSignatureBreathe 6s ease-in-out infinite; }
+@keyframes heroSignatureBreathe {
+    0%, 100% { opacity: 0.65; }
+    50%      { opacity: 1; }
+}
+
+/* =========================================================
+   Hero grain + radial glow — extremely subtle film texture
+   and a warm pool of light behind the headline area.
+   Both pure CSS so no extra HTTP requests.
+   ========================================================= */
+.hero-grain {
+    /* Inline SVG turbulence — much smaller payload than a PNG and
+       scales perfectly at any DPR. Frequency tuned for "fine 35mm
+       grain" feel rather than coarse paper noise.
+       Feathered on every edge so the hero doesn't read as a bounded
+       tinted rectangle — the grain bleeds to nothing at the borders. */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.7 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size: 220px 220px;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, black 15%, black 75%, transparent 100%),
+        linear-gradient(to right,  transparent 0%, black 8%,  black 92%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image:
+        linear-gradient(to bottom, transparent 0%, black 15%, black 75%, transparent 100%),
+        linear-gradient(to right,  transparent 0%, black 8%,  black 92%, transparent 100%);
+            mask-composite: intersect;
+}
+html.is-dark .hero-grain {
+    opacity: 0.07;
+    mix-blend-mode: screen;
+    filter: invert(1);
+}
+.hero-glow {
+    /* Two-layer radial wash: a wide tonal warmth + a tight pool
+       biased toward the headline. Established as a soft focal pool,
+       NOT a rectangle — so we keep it gentle and let the feathering
+       mask blend it out before any visible edge. */
+    background:
+        radial-gradient(
+            55rem 42rem at 22% 45%,
+            rgba(0, 0, 0, 0.025) 0%,
+            transparent 70%
+        );
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, black 15%, black 75%, transparent 100%),
+        linear-gradient(to right,  transparent 0%, black 8%,  black 92%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image:
+        linear-gradient(to bottom, transparent 0%, black 15%, black 75%, transparent 100%),
+        linear-gradient(to right,  transparent 0%, black 8%,  black 92%, transparent 100%);
+            mask-composite: intersect;
+}
+html.is-dark .hero-glow {
+    background:
+        radial-gradient(
+            55rem 42rem at 22% 45%,
+            rgba(255, 255, 255, 0.04) 0%,
+            transparent 70%
+        );
+}
+
+/* =========================================================
    Hero editorial collage — asymmetric portfolio tiles placed
    in the right half of the hero. Each tile is absolutely
    positioned using logical inline properties so RTL mirrors
@@ -312,12 +581,18 @@ html.is-dark .hero-tile:hover {
     transform: translateY(0);
 }
 
-/* Desktop layout (≥ 1025px) — 5 tiles in an editorial mosaic */
-.hero-tile--1 { top: 2%;  inset-inline-start: 28%; width: 72%; aspect-ratio: 4 / 3; }
-.hero-tile--2 { top: 6%;  inset-inline-start: 2%;  width: 22%; aspect-ratio: 1 / 1; }
-.hero-tile--3 { top: 62%; inset-inline-start: 0;   width: 48%; aspect-ratio: 4 / 3; }
-.hero-tile--4 { top: 54%; inset-inline-start: 50%; width: 22%; aspect-ratio: 1 / 1; }
-.hero-tile--5 { top: 60%; inset-inline-end: 0;     width: 26%; aspect-ratio: 3 / 4; }
+/* Desktop layout (≥ 1025px) — 5 tiles in an editorial mosaic.
+   Composition rule: one dominant hero image upper-right (tile 1), a small
+   accent crops into its bottom-left corner (tile 2 OVERLAPS tile 1 by ~4%),
+   then a lower triplet (3–5) balances the weight along the bottom edge with
+   the centre piece (tile 4) bridging the two larger ones. Z-stacking puts
+   the smaller accents in FRONT so the overlap reads as intentional
+   layering rather than a near-miss. */
+.hero-tile--1 { top: 4%;  inset-inline-start: 30%; width: 70%; aspect-ratio: 4 / 3; z-index: 1; }
+.hero-tile--2 { top: 26%; inset-inline-start: 8%;  width: 26%; aspect-ratio: 1 / 1; z-index: 3; }
+.hero-tile--3 { top: 60%; inset-inline-start: 0;   width: 46%; aspect-ratio: 4 / 3; z-index: 1; }
+.hero-tile--4 { top: 56%; inset-inline-start: 42%; width: 22%; aspect-ratio: 1 / 1; z-index: 3; }
+.hero-tile--5 { top: 58%; inset-inline-end: 0;     width: 28%; aspect-ratio: 3 / 4; z-index: 2; }
 
 /* Tablet (768–1024px) — drop the two small accent tiles, give the
    remaining three more breathing room. */
@@ -440,11 +715,36 @@ html.is-dark .scroll-progress {
 .magnetic { display: inline-block; will-change: transform; }
 
 /* =========================================================
-   Nav underline — scales in with an overshoot "pop" on hover,
+   Nav links — color transition timed with the underline pop,
+   plus a tiny active-state dot prefix that scales in only
+   when the link is the current route. Polish details that
+   make the nav feel deliberate without being loud.
+   ========================================================= */
+.nav-link {
+    transition: color 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.nav-link__dot {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    margin-inline-end: 0.45rem;
+    border-radius: 9999px;
+    background: currentColor;
+    transform: scale(0);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.nav-link.is-active .nav-link__dot { transform: scale(1); }
+.nav-link__label {
+    position: relative;
+    /* Tiny label slide on hover — counterweight to the underline pop. */
+    transition: transform 0.5s var(--ease-power);
+}
+.nav-link:hover .nav-link__label { transform: translateY(-1px); }
+
+/* Nav underline — scales in with an overshoot "pop" on hover,
    stays full-width when the link's parent <a> carries .is-active.
    Logical-property origin (handled via Tailwind `origin-left/right`)
-   keeps the wipe direction correct for RTL.
-   ========================================================= */
+   keeps the wipe direction correct for RTL. */
 .nav-underline {
     transform: scaleX(0);
     transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
