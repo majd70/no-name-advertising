@@ -8,7 +8,7 @@
          which animation path to run (grid floats vs slider crossfade).
          Toggle modes with ?hero=grid or ?hero=slider, or set the persistent
          default in config/site.php hero_showcase.mode. --}}
-    <section class="container-x relative min-h-[88vh] lg:min-h-[92vh] flex flex-col justify-center hero-shell"
+    <section class="container-x relative lg:min-h-[92vh] flex flex-col justify-start lg:justify-center pb-12 lg:pb-0 hero-shell"
              data-hero
              data-hero-mode="{{ $heroMode }}">
 

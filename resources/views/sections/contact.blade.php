@@ -88,7 +88,7 @@
                 <iframe src="{{ config('site.contact.map_embed') }}"
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
-                        class="w-full h-full grayscale contrast-105 hover:grayscale-0 transition-[filter] duration-700"
+                        class="w-full h-full contrast-105 transition-[filter] duration-700"
                         title="Studio location"></iframe>
             </div>
         </div>

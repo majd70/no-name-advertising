@@ -100,28 +100,27 @@ export function initHeroFx(hero) {
         }, delay);
     };
 
-    // Smoke cadence: a new wisp launches every 0.8-2s so 6-10 are always
-    // in flight (each lives 12-20s). They start from the text side and
-    // drift across toward the imagery — a thick continuous flow rather
-    // than discrete puffs.
+    // Smoke cadence: a new wisp launches every 2-4s so 2-3 are in flight
+    // at a time (each lives 12-20s). Light enough that the headline area
+    // stays clean — just enough motion to feel atmospheric.
     const scheduleSmoke = () => {
         if (paused || !smokeLayer) return;
-        const delay = rand(800, 2000);
+        const delay = rand(2000, 4000);
         smokeTimer = window.setTimeout(() => {
             spawnSmoke(smokeLayer);
             scheduleSmoke();
         }, delay);
     };
 
-    // Kick off after the text reveal lands. Seed a thick initial cloud so
-    // the layer is already saturated by the time visitors finish reading.
+    // Kick off after the text reveal lands. Just two seed wisps so there
+    // is already motion when visitors land, but the layer stays light
+    // against the headline.
     const initialDelay = window.setTimeout(() => {
         scheduleDust();
         scheduleSmoke();
         if (smokeLayer) {
-            for (let i = 0; i < 5; i++) {
-                window.setTimeout(() => spawnSmoke(smokeLayer), i * 500);
-            }
+            spawnSmoke(smokeLayer);
+            window.setTimeout(() => spawnSmoke(smokeLayer), 1500);
         }
     }, 900);
 
