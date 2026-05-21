@@ -334,17 +334,20 @@ html.is-dark .scroll-progress {
 
 /* Marquee */
 .marquee {
+    position: relative;
     display: flex;
     overflow: hidden;
     user-select: none;
     gap: 3rem;
     mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    transition: background 0.5s var(--ease-power);
 }
 .marquee__track {
     display: flex;
     gap: 3rem;
     flex-shrink: 0;
     animation: marquee var(--marquee-speed, 30s) linear infinite;
+    transition: filter 0.5s var(--ease-power), transform 0.5s var(--ease-power);
 }
 .marquee--reverse .marquee__track { animation-direction: reverse; }
 @keyframes marquee {
@@ -355,6 +358,83 @@ html[dir='rtl'] .marquee__track { animation-name: marquee-rtl; }
 @keyframes marquee-rtl {
     from { transform: translateX(0); }
     to   { transform: translateX(100%); }
+}
+
+/* ── Marquee hover FX: sparkles + glow ───────────────────── */
+.marquee.is-hovered {
+    background: radial-gradient(
+        ellipse at var(--mx, 50%) var(--my, 50%),
+        color-mix(in srgb, var(--color-ink) 6%, transparent) 0%,
+        transparent 60%
+    );
+}
+html.is-dark .marquee.is-hovered {
+    background: radial-gradient(
+        ellipse at var(--mx, 50%) var(--my, 50%),
+        color-mix(in srgb, var(--color-paper) 10%, transparent) 0%,
+        transparent 60%
+    );
+}
+.marquee.is-hovered .marquee__track {
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-ink) 25%, transparent));
+}
+html.is-dark .marquee.is-hovered .marquee__track {
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--color-paper) 35%, transparent));
+}
+
+/* Sparkle layer sits above the moving track but stays
+   click-through so links underneath remain clickable. */
+.marquee__sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+.marquee__sparkle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--s, 12px);
+    height: var(--s, 12px);
+    color: var(--color-ink);
+    transform: translate(-50%, -50%) rotate(0deg) scale(0);
+    opacity: 0;
+    animation: sparklePop var(--d, 900ms) var(--ease-expo) forwards;
+    will-change: transform, opacity;
+}
+html.is-dark .marquee__sparkle {
+    color: var(--color-paper);
+}
+.marquee__sparkle svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 0 4px currentColor);
+}
+@keyframes sparklePop {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg) scale(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--dx, 0px) * 0.2), calc(-50% + var(--dy, 0px) * 0.2)) rotate(90deg) scale(1.1);
+    }
+    60% {
+        opacity: 0.9;
+        transform: translate(calc(-50% + var(--dx, 0px) * 0.7), calc(-50% + var(--dy, 0px) * 0.7)) rotate(220deg) scale(0.9);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) rotate(320deg) scale(0.2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee__sparkle { display: none; }
+    .marquee.is-hovered { background: none; }
+    .marquee.is-hovered .marquee__track { filter: none; }
 }
 
 /* Form floating labels */
