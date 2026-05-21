@@ -48,6 +48,11 @@ export function init(container) {
             fadeEffect: { crossFade: true },
             loop: true,
             speed: 700,
+            // Resize the wrapper to the active slide's content height so
+            // short quotes don't leave a giant empty band before the
+            // pagination row. CSS transition on .swiper-wrapper height
+            // (see app.css) smooths the resize.
+            autoHeight: true,
             autoplay: {
                 delay: 6500,
                 disableOnInteraction: false,
@@ -66,7 +71,7 @@ export function init(container) {
             },
             a11y: { enabled: true },
             on: {
-                init(s)        { updateCounter(s.realIndex + 1); },
+                init(s)        { updateCounter(s.realIndex + 1); s.updateAutoHeight(0); },
                 slideChange(s) { updateCounter(s.realIndex + 1); },
             },
         });

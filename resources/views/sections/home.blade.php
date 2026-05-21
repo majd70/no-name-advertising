@@ -154,12 +154,12 @@
     </section>
 
     {{-- ───────────── CLIENT LOGO STRIP ─────────────
-         The /clients page now shows client portraits (people), so the
+         The /clients page shows client portraits (people), so this
          home-page "trusted by" strip is sourced directly from the brand
          logo files in storage/app/public/clients/logo_*.png — independent
-         of the Client model's `logo` column, which holds person photos.
-         Pairs each logo with a Client model entry (matched by index) so
-         clicks still take you to that client's site. --}}
+         of the Client model's `logo` column. All 12 logos rendered on a
+         tighter grid with bigger sizing so they feel like proper marks,
+         not lost dots. --}}
     @php
         $logoFiles = [
             ['file' => 'clients/logo_finance_01.png',    'name' => 'Aurora Capital'],
@@ -170,21 +170,40 @@
             ['file' => 'clients/logo_hotel_01.png',      'name' => 'Halcyon Hotels'],
             ['file' => 'clients/logo_tech_01.png',       'name' => 'Monolith Industrial'],
             ['file' => 'clients/logo_media_01.png',      'name' => 'Okean Foundation'],
+            ['file' => 'clients/logo_education_01.png',  'name' => 'Vellum Books'],
+            ['file' => 'clients/logo_health_01.png',     'name' => 'Helix Pharma'],
+            ['file' => 'clients/logo_agency_01.png',     'name' => 'Cardinal Coffee'],
+            ['file' => 'clients/logo_logistics_01.png',  'name' => 'Tessera Tile'],
         ];
         $logoLookup = $clientLogos->keyBy('name');
     @endphp
-    <section class="border-t hairline py-12">
+    <section class="border-t hairline py-10 lg:py-14">
         <div class="container-x">
-            <p class="eyebrow mb-8" data-anim-scramble>{{ __('site.clients.eyebrow') }}</p>
-            <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-8 items-center">
+            <div class="flex items-end justify-between mb-8">
+                <p class="eyebrow" data-anim-scramble>{{ __('site.clients.eyebrow') }}</p>
+                {{-- "View all" CTA — was duplicating the eyebrow text. Now
+                     reads as a clear secondary action that links to the
+                     full /clients page. --}}
+                <a href="{{ route('clients') }}" data-nav-link data-route="clients"
+                   class="hidden md:inline-flex items-center gap-2 text-sm uppercase tracking-wider hover:opacity-60 transition">
+                    {{ __('site.clients.view_all') }} <span aria-hidden="true" class="rtl:rotate-180">→</span>
+                </a>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-6 lg:gap-y-8 items-center">
                 @foreach($logoFiles as $logo)
                     @php $client = $logoLookup->get($logo['name']); @endphp
+                    {{-- Uniform "logo slot": every cell is the same height +
+                         the inner <img> is constrained to a consistent max
+                         box so the rows align even when one logo is wider
+                         or taller than another. Grayscale by default,
+                         eases to full colour on hover (premium "trusted by"
+                         treatment). --}}
                     <a href="{{ $client?->website ?: '#' }}" target="_blank" rel="noopener"
-                       class="block opacity-60 hover:opacity-100 transition-opacity">
+                       class="trusted-logo flex items-center justify-center h-24 lg:h-28 px-4">
                         <img src="{{ asset('storage/' . $logo['file']) }}"
                              alt="{{ $logo['name'] }} logo"
                              loading="lazy" decoding="async"
-                             class="w-full h-12 object-contain">
+                             class="max-h-full w-auto max-w-[180px] lg:max-w-[200px] object-contain">
                     </a>
                 @endforeach
             </div>

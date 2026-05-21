@@ -141,6 +141,23 @@
 }
 
 /* =========================================================
+   Trusted-by logos — full colour at all times, with a soft
+   dim by default that lifts to full opacity + a tiny scale
+   on hover. Used on the home page strip.
+   ========================================================= */
+.trusted-logo img {
+    opacity: 0.75;
+    transition:
+        opacity 0.45s var(--ease-power),
+        transform 0.45s var(--ease-power);
+}
+.trusted-logo:hover img,
+.trusted-logo:focus-visible img {
+    opacity: 1;
+    transform: scale(1.04);
+}
+
+/* =========================================================
    Hero — text-side polish: eyebrow dot, headline rhythm,
    paragraph contrast, primary + ghost CTA buttons, editorial
    signature mark, grain & glow backgrounds. All B&W, all
@@ -1300,6 +1317,11 @@ html.is-dark .field textarea:not(:placeholder-shown) + label {
     --swiper-pagination-bullet-inactive-opacity: 0.35;
     --swiper-pagination-bullet-size: 6px;
     --swiper-pagination-bullet-horizontal-gap: 3px;
+}
+/* Smooth resize when Swiper's autoHeight changes the wrapper height
+   between slides — without this the controls jump abruptly. */
+.testimonials-swiper .swiper-wrapper {
+    transition: height 0.5s var(--ease-power);
 }
 
 .testimonials-pagination .swiper-pagination-bullet {

@@ -26,15 +26,17 @@
         </div>
     </section>
 
-    {{-- Two-column body --}}
+    {{-- Two-column body — left column carries an at-a-glance image of
+         the studio's craft (a campaign piece from our portfolio), right
+         column carries the long-form copy. --}}
     <section class="container-x grid lg:grid-cols-12 gap-10 pb-24">
         <div class="lg:col-span-5">
-            <div class="aspect-[4/5] bg-[var(--color-soft)] overflow-hidden relative" data-anim-mask>
-                <img src="{{ route('placeholder', ['label' => 'Studio', 'w' => 900, 'h' => 1100]) }}"
-                     alt="{{ __('site.about.eyebrow') }} — {{ config('site.brand.name') }}"
+            <div class="aspect-[4/5] bg-[var(--color-soft)] overflow-hidden relative rounded-[10px]" data-anim-mask>
+                <img src="{{ asset('storage/portfolio/ramadan_lanterns_01.png') }}"
+                     alt="A signature piece from the {{ config('site.brand.name') }} studio archive — ornate Ramadan lanterns."
                      loading="lazy" decoding="async"
                      data-img-fallback data-parallax data-parallax-speed="0.2"
-                     class="img-mono w-full h-full object-cover">
+                     class="w-full h-full object-cover">
             </div>
         </div>
         <div class="lg:col-span-6 lg:col-start-7 space-y-6 text-lg leading-relaxed text-[var(--color-mute)]">

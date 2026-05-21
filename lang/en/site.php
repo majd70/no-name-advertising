@@ -57,9 +57,10 @@ return [
     ],
 
     'clients' => [
-        'eyebrow' => 'Trusted by',
-        'title'   => 'A short list of long relationships.',
-        'lead'    => 'We work with brands that ship, not brands that talk about shipping.',
+        'eyebrow'  => 'Trusted by',
+        'title'    => 'A short list of long relationships.',
+        'lead'     => 'We work with brands that ship, not brands that talk about shipping.',
+        'view_all' => 'View all',
     ],
 
     'testimonials' => [
