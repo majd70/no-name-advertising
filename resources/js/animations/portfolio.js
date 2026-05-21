@@ -57,6 +57,11 @@ export function init(container) {
                     b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
                 });
 
+                // Tactile feedback: a pulse ring radiates from the clicked
+                // pill so the user has visual confirmation the filter "took"
+                // before the grid begins to re-flow.
+                emitFilterPulse(btn);
+
                 // FLIP: capture state, toggle, animate to new layout
                 const state = Flip.getState(items);
                 items.forEach((item) => {
@@ -87,4 +92,19 @@ export function init(container) {
         ctx.revert();
         if (lightbox) { lightbox.destroy(); lightbox = null; }
     };
+}
+
+/**
+ * Inject a single pulse ring + dot burst that scales outward from the
+ * clicked filter pill. Self-cleans on animationend.
+ */
+function emitFilterPulse(btn) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative';
+
+    const ring = document.createElement('span');
+    ring.className = 'pulse-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    btn.appendChild(ring);
+    ring.addEventListener('animationend', () => ring.remove(), { once: true });
 }

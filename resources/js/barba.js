@@ -46,6 +46,7 @@ import { initImageFallback }  from './lib/img-fallback.js';
 import { initWordReveals }    from './lib/word-reveal.js';
 import { initParallax }       from './lib/parallax.js';
 import { initScramble }       from './lib/scramble.js';
+import { initSparkles }       from './lib/sparkles.js';
 
 const ANIMATIONS = {
     home:         homeAnim,
@@ -71,6 +72,7 @@ function runSectionInit(namespace, container) {
     initWordReveals(container);
     initParallax(container);
     initScramble(container);
+    initSparkles(container);
 }
 
 function runSectionCleanup() {

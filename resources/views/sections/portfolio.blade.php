@@ -36,7 +36,8 @@
                            class="glightbox-trigger block"
                            data-glightbox="title: {{ $item->getTranslation('title', app()->getLocale()) }}; description: {{ $item->client_name }} · {{ $item->year }}"
                            data-no-barba>
-                            <div class="relative overflow-hidden aspect-[4/3] bg-[var(--color-soft)]">
+                            <div class="relative overflow-hidden aspect-[4/3] bg-[var(--color-soft)]"
+                                 data-sparkles data-sparkles-intensity="low">
                                 <img src="{{ $item->coverUrl() }}"
                                      alt="{{ $item->getTranslation('title', app()->getLocale()) }}"
                                      loading="lazy" decoding="async"

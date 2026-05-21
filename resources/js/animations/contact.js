@@ -93,6 +93,7 @@ function wireFormSubmit(form) {
 function morphSuccess(button, label, message) {
     button.classList.add('!bg-green-700');
     if (label) label.textContent = message || '✓';
+    emitPulseRings(button, 3);
     setTimeout(() => {
         button.disabled = false;
         button.classList.remove('!bg-green-700');
@@ -103,9 +104,31 @@ function morphSuccess(button, label, message) {
 function morphError(button, label) {
     button.classList.add('!bg-red-700');
     if (label) label.textContent = 'Try again';
+    emitPulseRings(button, 1, 'error');
     setTimeout(() => {
         button.disabled = false;
         button.classList.remove('!bg-red-700');
         if (label) label.textContent = label.dataset.idle || 'Send message';
     }, 3000);
+}
+
+/**
+ * Append N concentric pulse-ring elements that scale + fade outward from
+ * the button. Pure CSS animation, self-removing on animationend so we
+ * don't leak nodes. Used on form submit success/error for a tactile
+ * "confirmation" reward.
+ */
+function emitPulseRings(button, count = 3, variant = 'success') {
+    // Anchor the rings to the button itself.
+    if (getComputedStyle(button).position === 'static') {
+        button.style.position = 'relative';
+    }
+    for (let i = 0; i < count; i++) {
+        const ring = document.createElement('span');
+        ring.className = `pulse-ring pulse-ring--${variant}`;
+        ring.style.animationDelay = `${i * 220}ms`;
+        ring.setAttribute('aria-hidden', 'true');
+        button.appendChild(ring);
+        ring.addEventListener('animationend', () => ring.remove(), { once: true });
+    }
 }

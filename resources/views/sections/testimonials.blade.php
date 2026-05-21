@@ -58,10 +58,10 @@
                                              alt="{{ $name }}"
                                              loading="lazy" decoding="async"
                                              data-img-fallback
-                                             class="img-mono w-14 h-14 rounded-full object-cover shrink-0 border hairline">
+                                             class="magnetic-soft img-mono w-14 h-14 rounded-full object-cover shrink-0 border hairline">
                                     @else
                                         <span aria-hidden="true"
-                                              class="w-14 h-14 rounded-full bg-[var(--color-ink)] text-[var(--color-paper)]
+                                              class="magnetic-soft w-14 h-14 rounded-full bg-[var(--color-ink)] text-[var(--color-paper)]
                                                      grid place-items-center font-semibold text-sm tracking-wider shrink-0">
                                             {{ $initials($name) }}
                                         </span>

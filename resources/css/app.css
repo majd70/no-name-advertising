@@ -332,6 +332,21 @@ html.is-dark .scroll-progress {
 /* Magnetic button — JS-driven; small CSS hint here */
 .magnetic { display: inline-block; will-change: transform; }
 
+/* =========================================================
+   Nav underline — scales in with an overshoot "pop" on hover,
+   stays full-width when the link's parent <a> carries .is-active.
+   Logical-property origin (handled via Tailwind `origin-left/right`)
+   keeps the wipe direction correct for RTL.
+   ========================================================= */
+.nav-underline {
+    transform: scaleX(0);
+    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+a:hover > .nav-underline,
+.is-active > .nav-underline {
+    transform: scaleX(1);
+}
+
 /* Marquee */
 .marquee {
     position: relative;
@@ -437,6 +452,58 @@ html.is-dark .marquee__sparkle {
     .marquee.is-hovered .marquee__track { filter: none; }
 }
 
+/* =========================================================
+   Pulse rings — radiate outward from buttons on form submit.
+   Injected by animations/contact.js; self-clean on animationend.
+   ========================================================= */
+.pulse-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 2px solid currentColor;
+    opacity: 0;
+    pointer-events: none;
+    animation: pulseRingPop 1.4s var(--ease-expo) forwards;
+}
+.pulse-ring--success { color: rgb(21, 128, 61); }   /* green-700 */
+.pulse-ring--error   { color: rgb(185, 28, 28); }   /* red-700 */
+@keyframes pulseRingPop {
+    0%   { transform: scale(1);    opacity: 0.7; }
+    60%  { opacity: 0.35; }
+    100% { transform: scale(1.9);  opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pulse-ring { display: none; }
+}
+
+/* =========================================================
+   Client logo tile — bordered grid cell, lifts + glows on hover.
+   Pairs the existing opacity transition (already on the anchor)
+   with a soft inner glow and a tiny logo scale-up.
+   ========================================================= */
+.client-tile {
+    transition: transform 0.5s var(--ease-power),
+                box-shadow 0.5s var(--ease-power),
+                opacity 0.4s var(--ease-power),
+                border-color 0.4s var(--ease-power);
+}
+.client-tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-ink);
+    box-shadow:
+        0 0 0 1px var(--color-ink) inset,
+        0 12px 28px -16px rgba(0, 0, 0, 0.25);
+}
+.client-tile:hover img {
+    transform: scale(1.08);
+}
+html.is-dark .client-tile:hover {
+    border-color: var(--color-paper);
+    box-shadow:
+        0 0 0 1px var(--color-paper) inset,
+        0 12px 28px -16px rgba(255, 255, 255, 0.18);
+}
+
 /* Form floating labels */
 .field {
     position: relative;
@@ -457,6 +524,9 @@ html.is-dark .marquee__sparkle {
 .field textarea:focus {
     border-bottom-color: var(--color-ink);
 }
+.field {
+    perspective: 600px;
+}
 .field label {
     position: absolute;
     inset-inline-start: 0;
@@ -464,15 +534,27 @@ html.is-dark .marquee__sparkle {
     color: var(--color-mute);
     font-size: 1rem;
     pointer-events: none;
-    transform-origin: 0 0;
-    transition: transform 0.3s var(--ease-power), color 0.3s var(--ease-power);
+    transform-origin: 0 50%;
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+                color 0.3s var(--ease-power),
+                letter-spacing 0.4s var(--ease-power);
 }
+/* Focused / filled — label lifts up with a tiny 3D tilt so it feels
+   like it's "popping out" toward the user. */
 .field input:focus + label,
 .field input:not(:placeholder-shown) + label,
 .field textarea:focus + label,
 .field textarea:not(:placeholder-shown) + label {
-    transform: translateY(-1rem) scale(0.78);
+    transform: translateY(-1rem) translateZ(8px) rotateX(8deg) scale(0.78);
     color: var(--color-ink);
+    letter-spacing: 0.04em;
+}
+html.is-dark .field input:focus + label,
+html.is-dark .field input:not(:placeholder-shown) + label,
+html.is-dark .field textarea:focus + label,
+html.is-dark .field textarea:not(:placeholder-shown) + label {
+    color: var(--color-paper);
 }
 
 /* =========================================================
@@ -537,12 +619,19 @@ html[dir='rtl'] .testimonials-pagination {
    --spot-x / --spot-y custom props set by lib/spotlight.js.
    ========================================================= */
 .spotlight-layer {
-    background: radial-gradient(
-        500px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-        rgba(255, 255, 255, 0.07),
-        transparent 65%
-    );
-    transition: background 0.2s linear;
+    /* Two orbs at different sizes + lag give the spotlight a comet-like,
+       liquid feel. Both anchor on CSS vars written by lib/spotlight.js. */
+    background:
+        radial-gradient(
+            650px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+            rgba(255, 255, 255, 0.10),
+            transparent 60%
+        ),
+        radial-gradient(
+            260px circle at var(--spot2-x, 50%) var(--spot2-y, 50%),
+            rgba(255, 255, 255, 0.06),
+            transparent 70%
+        );
     z-index: 0;
 }
 @media (hover: none) {

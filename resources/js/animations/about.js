@@ -51,21 +51,60 @@ export function init(container) {
             }
         });
 
-        // Counters
+        // Counters — count up with a scramble/flicker pre-roll so each digit
+        // settles in turn. Visually: the number shows random glyphs first,
+        // then the true value rolls in from 0 → target with the digit count
+        // expanding as the number grows.
+        const SCRAMBLE_GLYPHS = '0123456789';
         root.querySelectorAll('[data-counter]').forEach((el) => {
             const target = parseInt(el.dataset.counterTarget || el.textContent, 10) || 0;
-            const obj    = { v: 0 };
+            const targetStr = String(target);
+            const digitCount = targetStr.length;
+            const obj = { v: 0 };
+
+            // Pre-stage with a same-width run of glyphs so the row doesn't
+            // jump as the number grows during the count-up.
+            el.textContent = SCRAMBLE_GLYPHS.slice(0, digitCount);
+
             ScrollTrigger.create({
                 trigger: el,
                 start: 'top 85%',
                 once: true,
                 onEnter: () => {
+                    // Brief scramble flicker before the real count begins.
+                    const scrambleTween = gsap.to({}, {
+                        duration: 0.5,
+                        ease: 'none',
+                        onUpdate: () => {
+                            let out = '';
+                            for (let i = 0; i < digitCount; i++) {
+                                out += SCRAMBLE_GLYPHS[Math.floor(Math.random() * 10)];
+                            }
+                            el.textContent = out;
+                        },
+                    });
+
                     gsap.to(obj, {
                         v: target,
                         duration: 1.6,
+                        delay: 0.5,
                         ease: 'power3.out',
-                        onUpdate: () => { el.textContent = Math.round(obj.v); },
+                        onUpdate: () => {
+                            const current = Math.round(obj.v);
+                            // Pad so the width matches the scramble pre-roll;
+                            // once the real digits exceed pad count, drop padding.
+                            const s = String(current);
+                            el.textContent = s.length < digitCount
+                                ? SCRAMBLE_GLYPHS.slice(0, digitCount - s.length).replace(/./g, () => SCRAMBLE_GLYPHS[Math.floor(Math.random() * 10)]) + s
+                                : s;
+                        },
+                        onComplete: () => { el.textContent = targetStr; },
                     });
+
+                    // Make the element itself "punch" forward as the count starts.
+                    gsap.fromTo(el,
+                        { scale: 0.94, opacity: 0.6 },
+                        { scale: 1, opacity: 1, duration: 0.7, ease: 'back.out(1.6)' });
                 },
             });
         });

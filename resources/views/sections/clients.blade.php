@@ -64,10 +64,10 @@
             @foreach($clients as $client)
                 <li>
                     <a href="{{ $client->website ?: '#' }}" target="_blank" rel="noopener" data-no-barba
-                       class="block aspect-[3/2] grid place-items-center border hairline p-6 opacity-70 hover:opacity-100 transition-opacity">
+                       class="client-tile relative block aspect-[3/2] grid place-items-center border hairline p-6 opacity-70 hover:opacity-100 transition-all duration-500 ease-out">
                         <img src="{{ $client->logoUrl() }}" alt="{{ $client->name }}"
                              loading="lazy" decoding="async"
-                             class="img-mono max-h-12 w-auto">
+                             class="img-mono max-h-12 w-auto transition-transform duration-500 ease-out">
                     </a>
                 </li>
             @endforeach

@@ -85,7 +85,8 @@
                 <a href="{{ $work->link ?? route('portfolio') }}"
                    class="group block"
                    @if(! $work->link) data-nav-link data-route="portfolio" @else data-no-barba target="_blank" rel="noopener" @endif>
-                    <div class="relative overflow-hidden aspect-[4/3] bg-[var(--color-soft)]">
+                    <div class="relative overflow-hidden aspect-[4/3] bg-[var(--color-soft)]"
+                         data-sparkles data-sparkles-intensity="low">
                         <img src="{{ $work->coverUrl() }}"
                              alt="{{ $work->getTranslation('title', app()->getLocale()) }}"
                              loading="lazy" decoding="async"
