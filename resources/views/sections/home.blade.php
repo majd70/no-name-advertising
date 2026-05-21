@@ -23,23 +23,26 @@
 
         {{-- Text content stays the focal point. Constrained width on
              desktop so it never collides with the showcase on the right.
-             Slightly looser on lg to let the headline breathe just enough,
-             but tight enough that the gap to the collage feels intentional. --}}
-        <div class="relative z-10 max-w-full md:max-w-[58%] lg:max-w-[52%]">
-            <p class="eyebrow flex items-center gap-3" data-hero-eyebrow data-anim-scramble>
+             The hero-text-col wrapper carries a soft paper-tinted halo
+             behind the headline (see .hero-text-col::before) so the bold
+             type maintains contrast over the smoke/aurora wash without
+             a visible overlay edge. --}}
+        <div class="hero-text-col relative z-10 max-w-full md:max-w-[58%] lg:max-w-[52%]">
+            <p class="hero-eyebrow flex items-center gap-3" data-hero-eyebrow data-anim-scramble>
+                <span class="hero-eyebrow__line" aria-hidden="true"></span>
                 <span class="hero-eyebrow__dot" aria-hidden="true"></span>
-                <span>{{ __('site.hero.eyebrow') }}</span>
+                <span class="hero-eyebrow__label">{{ __('site.hero.eyebrow') }}</span>
             </p>
 
-            <h1 class="display hero-headline mt-5 split-reveal" data-splitting data-hero-headline>
+            <h1 class="display hero-headline mt-6 split-reveal" data-splitting data-hero-headline>
                 {{ __('site.hero.headline') }}
             </h1>
 
-            <p class="hero-sub mt-7 max-w-xl text-lg lg:text-xl leading-relaxed" data-hero-sub data-anim-words>
+            <p class="hero-sub mt-6 max-w-xl text-lg lg:text-xl leading-relaxed" data-hero-sub data-anim-words>
                 {{ __('site.hero.sub') }}
             </p>
 
-            <div class="mt-9 lg:mt-10 flex flex-wrap items-center gap-3 lg:gap-4">
+            <div class="mt-8 lg:mt-9 flex flex-wrap items-center gap-3 lg:gap-4">
                 {{-- Primary CTA: ink-filled pill, magnetic + shine on hover. --}}
                 <a href="{{ route('contact') }}"
                    data-nav-link data-route="contact"

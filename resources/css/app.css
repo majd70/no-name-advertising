@@ -154,25 +154,78 @@
     isolation: isolate;
 }
 
-/* Eyebrow dot — a small filled circle that breathes alongside the
-   "Riyadh — Worldwide" label. Tiny but turns a flat label into
-   something that feels alive. */
+/* Eyebrow tagline — promoted from a passive label to an intentional
+   editorial marker: short horizontal line + breathing dot + the text
+   itself, with looser tracking so it reads as the masthead it is. */
+.hero-eyebrow {
+    /* Override .eyebrow's default mute color — this is now a foreground
+       editorial element, not a quiet caption. */
+    color: var(--color-ink);
+    font-size: 0.7rem;
+    letter-spacing: 0.32em;
+    font-weight: 600;
+}
+html.is-dark .hero-eyebrow { color: var(--color-paper); }
+.hero-eyebrow__line {
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+    transform-origin: left center;
+    animation: heroEyebrowLine 6s ease-in-out infinite;
+}
+html[dir='rtl'] .hero-eyebrow__line { transform-origin: right center; }
 .hero-eyebrow__dot {
     display: inline-block;
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
     border-radius: 9999px;
-    background: var(--color-ink);
+    background: currentColor;
     animation: heroDotBreathe 2.6s ease-in-out infinite;
 }
-html.is-dark .hero-eyebrow__dot { background: var(--color-paper); }
+.hero-eyebrow__label { display: inline-block; }
 @keyframes heroDotBreathe {
-    0%, 100% { transform: scale(1);   opacity: 0.55; }
+    0%, 100% { transform: scale(1);    opacity: 0.55; }
     50%      { transform: scale(1.35); opacity: 1; }
 }
+@keyframes heroEyebrowLine {
+    0%, 100% { transform: scaleX(1);   opacity: 0.5; }
+    50%      { transform: scaleX(1.4); opacity: 0.85; }
+}
 
-/* Headline rhythm — a touch tighter so the column reads as a single
-   confident block rather than four orphan lines. */
+/* Headline rhythm — tight so the four-line column reads as a single
+   confident block. The ::before sits behind the headline as a soft
+   paper-tinted halo so the bold text stays sharp over the smoke/
+   aurora wash. Halo is generous and feathered, no visible edge. */
+.hero-text-col { position: relative; }
+.hero-text-col::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    /* Anchored to the headline region: starts above the eyebrow and ends
+       just past the subtitle, generously wider than the text column. */
+    inset-block-start: -2rem;
+    inset-block-end: 10%;
+    inset-inline-start: -8%;
+    inset-inline-end: -12%;
+    background: radial-gradient(
+        ellipse at 30% 50%,
+        rgba(255, 255, 255, 0.55) 0%,
+        rgba(255, 255, 255, 0.30) 40%,
+        rgba(255, 255, 255, 0) 75%
+    );
+    filter: blur(12px);
+    pointer-events: none;
+}
+html.is-dark .hero-text-col::before {
+    background: radial-gradient(
+        ellipse at 30% 50%,
+        rgba(0, 0, 0, 0.60) 0%,
+        rgba(0, 0, 0, 0.35) 40%,
+        rgba(0, 0, 0, 0) 75%
+    );
+}
 .hero-headline {
     line-height: 0.92;
     letter-spacing: -0.035em;
@@ -183,14 +236,14 @@ html[dir='rtl'] .hero-headline {
     letter-spacing: 0;
 }
 
-/* Hero paragraph — darker than the default mute grey so it reads
-   as confident copy, not metadata. We use rgba on ink so it adapts
-   to the page colour scheme without needing extra dark-mode rules. */
+/* Hero paragraph — solid mid-grey so it reads confidently regardless
+   of what FX layer happens to be drifting over it. No alpha (alpha
+   would let the smoke leak through and weaken legibility). */
 .hero-sub {
-    color: rgba(15, 15, 15, 0.78);
+    color: #3a3a3a;
 }
 html.is-dark .hero-sub {
-    color: rgba(255, 255, 255, 0.78);
+    color: #c5c5c5;
 }
 
 /* =========================================================
@@ -581,28 +634,90 @@ html.is-dark .hero-tile:hover {
     transform: translateY(0);
 }
 
-/* Desktop layout (≥ 1025px) — 5 tiles in an editorial mosaic.
-   Composition rule: one dominant hero image upper-right (tile 1), a small
-   accent crops into its bottom-left corner (tile 2 OVERLAPS tile 1 by ~4%),
-   then a lower triplet (3–5) balances the weight along the bottom edge with
-   the centre piece (tile 4) bridging the two larger ones. Z-stacking puts
-   the smaller accents in FRONT so the overlap reads as intentional
-   layering rather than a near-miss. */
-.hero-tile--1 { top: 4%;  inset-inline-start: 30%; width: 70%; aspect-ratio: 4 / 3; z-index: 1; }
-.hero-tile--2 { top: 26%; inset-inline-start: 8%;  width: 26%; aspect-ratio: 1 / 1; z-index: 3; }
-.hero-tile--3 { top: 60%; inset-inline-start: 0;   width: 46%; aspect-ratio: 4 / 3; z-index: 1; }
-.hero-tile--4 { top: 56%; inset-inline-start: 42%; width: 22%; aspect-ratio: 1 / 1; z-index: 3; }
-.hero-tile--5 { top: 58%; inset-inline-end: 0;     width: 28%; aspect-ratio: 3 / 4; z-index: 2; }
+/* Desktop layout (≥ 1025px) — 5 tiles laid on an invisible 12-column
+   grid inside the collage wrapper. Every inter-tile gap is a uniform
+   --tile-gap so the composition reads as a measured editorial spread
+   rather than handwritten coordinates. Two aspect ratios only — 4/3
+   for the larger landscape tiles, 1/1 for the small accents — so the
+   shapes feel like a curated family, not random crops.
+
+   Grid math (12 cols, --tile-gap between every tile):
+     row 1 (top):     tile-2 = cols 1–3  |  tile-1 = cols 4–12
+     row 2 (mid):     (empty band — this is what gives the collage breath)
+     row 3 (bottom):  tile-3 = cols 1–6  |  tile-4 = cols 6–8 |  tile-5 = cols 9–12
+   Tile 4 deliberately shares a column with tile 3's right edge so it
+   reads as a layered insert (z-index puts it in front).
+
+   The positions below derive from those grid cells, with --tile-gap
+   subtracted from the end edges so adjacent tiles end up exactly
+   gap-distance apart. */
+.hero-collage { --tile-gap: 1.5%; }
+
+/* Top row */
+.hero-tile--1 {
+    top: 4%;
+    inset-inline-start: calc(25% + var(--tile-gap));
+    width: calc(75% - var(--tile-gap));
+    aspect-ratio: 4 / 3;
+    z-index: 1;
+}
+.hero-tile--2 {
+    top: 22%;
+    inset-inline-start: 5%;
+    width: 20%;
+    aspect-ratio: 1 / 1;
+    z-index: 3;
+}
+
+/* Bottom row — three tiles, all 4/3 or 1/1, on the same baseline. */
+.hero-tile--3 {
+    top: 58%;
+    inset-inline-start: 0;
+    width: calc(48% - var(--tile-gap));
+    aspect-ratio: 4 / 3;
+    z-index: 1;
+}
+.hero-tile--4 {
+    top: 60%;
+    inset-inline-start: 48%;
+    width: 18%;
+    aspect-ratio: 1 / 1;
+    z-index: 3;
+}
+.hero-tile--5 {
+    top: 58%;
+    inset-inline-end: 0;
+    width: calc(32% - var(--tile-gap));
+    aspect-ratio: 4 / 3;
+    z-index: 1;
+}
 
 /* Tablet (768–1024px) — drop the two small accent tiles, give the
-   remaining three more breathing room. */
+   remaining three matching gaps and aspect ratios. */
 @media (max-width: 1024px) {
+    .hero-collage { --tile-gap: 2%; }
+
     .hero-tile--2,
     .hero-tile--4 { display: none; }
 
-    .hero-tile--1 { top: 4%;  inset-inline-start: 16%; width: 84%; }
-    .hero-tile--3 { top: 60%; inset-inline-start: 0;   width: 52%; }
-    .hero-tile--5 { top: 64%; inset-inline-end: 0;     width: 34%; }
+    .hero-tile--1 {
+        top: 4%;
+        inset-inline-start: 14%;
+        width: 86%;
+        aspect-ratio: 4 / 3;
+    }
+    .hero-tile--3 {
+        top: 60%;
+        inset-inline-start: 0;
+        width: calc(50% - var(--tile-gap));
+        aspect-ratio: 4 / 3;
+    }
+    .hero-tile--5 {
+        top: 60%;
+        inset-inline-end: 0;
+        width: calc(50% - var(--tile-gap));
+        aspect-ratio: 4 / 3;
+    }
 }
 
 /* =========================================================
