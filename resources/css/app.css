@@ -653,41 +653,47 @@ html.is-dark .hero-tile:hover {
    gap-distance apart. */
 .hero-collage { --tile-gap: 1.5%; }
 
-/* Top row */
+/* Top row — tile 1 pulled up to top: 0 so the collage anchors against
+   the navbar baseline (no empty band below the bar), and narrowed from
+   75% → 60% so it doesn't dominate the composition. Tile 2 nudged
+   slightly larger / higher in compensation so the top row reads as
+   two balanced shapes rather than one giant + one stamp. */
 .hero-tile--1 {
-    top: 4%;
-    inset-inline-start: calc(25% + var(--tile-gap));
-    width: calc(75% - var(--tile-gap));
+    top: 0%;
+    inset-inline-start: calc(40% + var(--tile-gap));
+    width: calc(60% - var(--tile-gap));
     aspect-ratio: 4 / 3;
     z-index: 1;
 }
 .hero-tile--2 {
-    top: 22%;
+    top: 14%;
     inset-inline-start: 5%;
-    width: 20%;
+    width: 26%;
     aspect-ratio: 1 / 1;
     z-index: 3;
 }
 
-/* Bottom row — three tiles, all 4/3 or 1/1, on the same baseline. */
+/* Bottom row — three tiles all pulled up ~3% to close the vertical gap
+   the top row's lift opened, keeping the overall composition centered.
+   Tile sizes nudged so the trio reads as a measured triplet. */
 .hero-tile--3 {
-    top: 58%;
+    top: 55%;
     inset-inline-start: 0;
-    width: calc(48% - var(--tile-gap));
+    width: calc(44% - var(--tile-gap));
     aspect-ratio: 4 / 3;
     z-index: 1;
 }
 .hero-tile--4 {
-    top: 60%;
-    inset-inline-start: 48%;
-    width: 18%;
+    top: 57%;
+    inset-inline-start: 44%;
+    width: 20%;
     aspect-ratio: 1 / 1;
     z-index: 3;
 }
 .hero-tile--5 {
-    top: 58%;
+    top: 55%;
     inset-inline-end: 0;
-    width: calc(32% - var(--tile-gap));
+    width: calc(34% - var(--tile-gap));
     aspect-ratio: 4 / 3;
     z-index: 1;
 }
