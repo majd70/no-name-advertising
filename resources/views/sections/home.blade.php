@@ -54,6 +54,20 @@
         <div class="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]" data-hero-parallax>
             <div class="absolute inset-0" style="background-image: radial-gradient(currentColor 1px, transparent 1px); background-size: 28px 28px;"></div>
         </div>
+
+        {{-- Ambient FX layer — meteors, drifting dust, breathing aurora,
+             smoke wisps drifting from the text side toward the imagery.
+             Populated by lib/hero-fx.js; sits BEHIND the headline but ABOVE
+             the dot grid so the streaks read against the page background. --}}
+        <div class="hero-fx pointer-events-none absolute inset-0 -z-[5] overflow-hidden" data-hero-fx aria-hidden="true">
+            <div class="hero-fx__aurora absolute inset-0"></div>
+            {{-- Dense static fog anchored behind the text side. Pulses and
+                 elongates toward the imagery, giving the drifting wisps a
+                 visible "source". --}}
+            <div class="hero-fx__fog-source absolute inset-0"></div>
+            <div class="hero-fx__smoke absolute inset-0" data-hero-fx-smoke></div>
+            <div class="hero-fx__dust absolute inset-0" data-hero-fx-dust></div>
+        </div>
     </section>
 
     {{-- ───────────── MARQUEE ───────────── --}}

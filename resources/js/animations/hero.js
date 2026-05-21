@@ -20,6 +20,7 @@
  */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { initHeroFx } from '../lib/hero-fx.js';
 
 export function init(container) {
     const root = container || document;
@@ -91,6 +92,10 @@ export function init(container) {
                 scrollTrigger: { trigger: img, start: 'top 85%' },
             });
         });
+
+        // ── 5. Ambient FX — meteors, dust, aurora ───────────────────
+        const stopFx = initHeroFx(hero);
+        teardowns.push(stopFx);
     }, root);
 
     return () => {

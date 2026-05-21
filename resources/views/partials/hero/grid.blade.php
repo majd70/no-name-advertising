@@ -25,7 +25,10 @@
                  alt="{{ $title }}"
                  loading="eager" decoding="async"
                  data-img-fallback
-                 class="img-mono w-full h-full object-contain {{ $is3d ? '' : 'transition-transform duration-700 ease-out group-hover:scale-[1.04]' }}">
+                 class="img-mono w-full h-full object-cover {{ $is3d ? 'object-contain' : '' }}">
+
+            {{-- Shine sweep — soft diagonal highlight glides across on hover --}}
+            <span class="hero-tile__shine" aria-hidden="true"></span>
 
             {{-- Hover dark veil --}}
             <span class="pointer-events-none absolute inset-0 bg-[var(--color-ink)]/0 group-hover:bg-[var(--color-ink)]/10 transition-colors duration-500"></span>
