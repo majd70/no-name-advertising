@@ -7,12 +7,12 @@ use Illuminate\Database\Seeder;
 
 /**
  * Image strategy:
- *   - When cover_image is set, the file at storage/app/public/<path> is
- *     served (via the public/storage symlink).
- *   - When NULL, PortfolioItem::coverUrl() returns a generated B&W SVG
- *     placeholder labelled with the item title.
- *   - Real images currently live in storage/app/public/portfolio/ (seeded
- *     from the project-root image-seeding/ folder).
+ *   - cover_image points to a file inside storage/app/public/ (served via the
+ *     public/storage symlink).
+ *   - The 10 covers below come from the project's image-seeding/product_images/
+ *     folder and were copied into storage/app/public/portfolio/.
+ *   - When cover_image is NULL, PortfolioItem::coverUrl() falls back to a
+ *     generated B&W SVG placeholder labelled with the item title.
  */
 class PortfolioSeeder extends Seeder
 {
@@ -26,7 +26,7 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'branding',
                 'client_name' => 'Aurora Capital',
                 'year'        => 2025,
-                'cover_image' => 'portfolio/3d.jpg',
+                'cover_image' => 'portfolio/eid_centerpiece_01.png',
                 'images'      => null,
                 'link'        => null,
                 'order'       => 1,
@@ -39,7 +39,7 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'campaign',
                 'client_name' => 'MIRA Cosmetics',
                 'year'        => 2025,
-                'cover_image' => 'portfolio/470534652_1620637101897511_1150315131920075978_n.jpg',
+                'cover_image' => 'portfolio/char_folk_woman_01.png',
                 'images'      => null,
                 'link'        => null,
                 'order'       => 2,
@@ -52,7 +52,7 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'web',
                 'client_name' => 'ARQ Studio',
                 'year'        => 2024,
-                'cover_image' => 'portfolio/470562722_1620636761897545_610642728859467882_n.jpg',
+                'cover_image' => 'portfolio/ramadan_signs_01.png',
                 'images'      => null,
                 'link'        => 'https://arq.example',
                 'order'       => 3,
@@ -65,7 +65,7 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'film',
                 'client_name' => 'NOOR Parfums',
                 'year'        => 2024,
-                'cover_image' => 'portfolio/470663983_1620637008564187_6983237189751712892_n.jpg',
+                'cover_image' => 'portfolio/ramadan_lanterns_01.png',
                 'images'      => null,
                 'link'        => null,
                 'order'       => 4,
@@ -78,7 +78,7 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'branding',
                 'client_name' => 'Plinth Co.',
                 'year'        => 2024,
-                'cover_image' => 'portfolio/470668904_1620636775230877_5643092473828861076_n.jpg',
+                'cover_image' => 'portfolio/eid_giftbox_01.png',
                 'images'      => null,
                 'link'        => null,
                 'order'       => 5,
@@ -91,7 +91,7 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'campaign',
                 'client_name' => 'Okean Foundation',
                 'year'        => 2023,
-                'cover_image' => 'portfolio/470685818_1620637128564175_8403248424444523950_n.jpg',
+                'cover_image' => 'portfolio/char_jester_01.png',
                 'images'      => null,
                 'link'        => null,
                 'order'       => 6,
@@ -103,7 +103,7 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'web',
                 'client_name' => 'Halcyon Hotels',
                 'year'        => 2023,
-                'cover_image' => 'portfolio/470755517_1620636765230878_8589404222579363702_n.jpg',
+                'cover_image' => 'portfolio/char_merchant_carpet_01.png',
                 'images'      => null,
                 'link'        => 'https://halcyon.example',
                 'order'       => 7,
@@ -115,10 +115,34 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'film',
                 'client_name' => 'Monolith Industrial',
                 'year'        => 2023,
-                'cover_image' => null,
+                'cover_image' => 'portfolio/char_arabic_boy_01.png',
                 'images'      => null,
                 'link'        => null,
                 'order'       => 8,
+            ],
+            [
+                'slug'        => 'layla-childrens-book',
+                'title'       => ['en' => 'Layla — Children\'s Book Series', 'ar' => 'ليلى — سلسلة كتب أطفال'],
+                'description' => ['en' => 'Illustrations and full editorial design for a bilingual children\'s book series.', 'ar' => 'رسوم توضيحية وتصميم تحريري لسلسلة كتب أطفال ثنائية اللغة.'],
+                'category'    => 'branding',
+                'client_name' => 'Layla Press',
+                'year'        => 2024,
+                'cover_image' => 'portfolio/char_arabic_girl_01.png',
+                'images'      => null,
+                'link'        => null,
+                'order'       => 9,
+            ],
+            [
+                'slug'        => 'pippa-mascot',
+                'title'       => ['en' => 'Pippa — Mascot Design', 'ar' => 'بيبا — تصميم تميمة'],
+                'description' => ['en' => 'A playful mascot system for a children\'s lifestyle brand, with a full motion kit.', 'ar' => 'منظومة تميمة مرحة لعلامة أطفال، مع مجموعة حركة كاملة.'],
+                'category'    => 'branding',
+                'client_name' => 'Pippa & Co.',
+                'year'        => 2025,
+                'cover_image' => 'portfolio/char_bunny_pink_01.png',
+                'images'      => null,
+                'link'        => null,
+                'order'       => 10,
             ],
         ];
 

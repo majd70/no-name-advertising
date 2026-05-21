@@ -15,7 +15,7 @@
                 <article class="group" data-team-card>
                     <div class="relative overflow-hidden aspect-[4/5] bg-[var(--color-soft)]">
                         <img src="{{ $member->photoUrl() }}"
-                             alt="{{ $member->getTranslation('name', app()->getLocale()) }}"
+                             alt="Portrait of {{ $member->getTranslation('name', app()->getLocale()) }}, {{ $member->getTranslation('role', app()->getLocale()) }}"
                              loading="lazy" decoding="async"
                              data-img-fallback data-parallax data-parallax-speed="0.1"
                              class="img-mono w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]">

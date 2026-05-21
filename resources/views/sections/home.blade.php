@@ -153,18 +153,38 @@
         </div>
     </section>
 
-    {{-- ───────────── CLIENT LOGO STRIP ───────────── --}}
+    {{-- ───────────── CLIENT LOGO STRIP ─────────────
+         The /clients page now shows client portraits (people), so the
+         home-page "trusted by" strip is sourced directly from the brand
+         logo files in storage/app/public/clients/logo_*.png — independent
+         of the Client model's `logo` column, which holds person photos.
+         Pairs each logo with a Client model entry (matched by index) so
+         clicks still take you to that client's site. --}}
+    @php
+        $logoFiles = [
+            ['file' => 'clients/logo_finance_01.png',    'name' => 'Aurora Capital'],
+            ['file' => 'clients/logo_fashion_01.png',    'name' => 'MIRA Cosmetics'],
+            ['file' => 'clients/logo_realestate_01.png', 'name' => 'ARQ Studio'],
+            ['file' => 'clients/logo_ecommerce_01.png',  'name' => 'NOOR Parfums'],
+            ['file' => 'clients/logo_food_01.png',       'name' => 'Plinth Co.'],
+            ['file' => 'clients/logo_hotel_01.png',      'name' => 'Halcyon Hotels'],
+            ['file' => 'clients/logo_tech_01.png',       'name' => 'Monolith Industrial'],
+            ['file' => 'clients/logo_media_01.png',      'name' => 'Okean Foundation'],
+        ];
+        $logoLookup = $clientLogos->keyBy('name');
+    @endphp
     <section class="border-t hairline py-12">
         <div class="container-x">
             <p class="eyebrow mb-8" data-anim-scramble>{{ __('site.clients.eyebrow') }}</p>
             <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-8 items-center">
-                @foreach($clientLogos as $client)
-                    <a href="{{ $client->website ?: '#' }}" target="_blank" rel="noopener"
+                @foreach($logoFiles as $logo)
+                    @php $client = $logoLookup->get($logo['name']); @endphp
+                    <a href="{{ $client?->website ?: '#' }}" target="_blank" rel="noopener"
                        class="block opacity-60 hover:opacity-100 transition-opacity">
-                        <img src="{{ $client->logoUrl() }}"
-                             alt="{{ $client->name }}"
+                        <img src="{{ asset('storage/' . $logo['file']) }}"
+                             alt="{{ $logo['name'] }} logo"
                              loading="lazy" decoding="async"
-                             class="img-mono w-full h-12 object-contain">
+                             class="w-full h-12 object-contain">
                     </a>
                 @endforeach
             </div>

@@ -30,6 +30,7 @@ import { initParallax } from './lib/parallax.js';
 import { initScramble } from './lib/scramble.js';
 import { initSpotlights } from './lib/spotlight.js';
 import { initMagneticButtons } from './lib/magnetic.js';
+import { attachAmbientSparkles } from './lib/sparkles.js';
 
 const prefersReducedMotion =
     typeof window !== 'undefined' &&
@@ -101,6 +102,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     initImageFallback();   // Bind onerror handler to every <img> on the page.
     initSpotlights();      // Cursor-following radial gradient on [data-spotlight].
     initMagneticButtons(); // Bind .magnetic / .magnetic-soft on the persistent navbar.
+
+    // Site-wide ambient sparkles (lives in app.blade.php, persistent).
+    // Initialized here directly — it's outside the Barba container so the
+    // per-page init in barba.js wouldn't see it.
+    const sparkleHost = document.querySelector('.site-sparkle-bg');
+    if (sparkleHost) attachAmbientSparkles(sparkleHost, { intensity: 'default' });
 
     // Splitting is global — wraps text in <span class="split-char"> spans.
     Splitting();

@@ -22,6 +22,13 @@
 </head>
 <body class="bg-[var(--color-paper)] text-[var(--color-ink)] antialiased">
 
+{{-- Site-wide ambient sparkle layer — fixed over the viewport with
+     pointer-events: none, so the twinkles glint over the whole page
+     like dust catching light, without ever blocking clicks. Below the
+     navbar / loader / modal layers (which sit at z >= 100). --}}
+<div class="site-sparkle-bg hidden md:block fixed inset-0 z-[40] pointer-events-none"
+     data-sparkles="ambient" data-sparkles-intensity="default" aria-hidden="true"></div>
+
 {{-- ─────────────────────────────────────────────────────────
      Page loader — covers the screen on first paint then fades.
      Removed by GSAP in resources/js/app.js once everything is ready.

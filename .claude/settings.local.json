@@ -31,7 +31,15 @@
       "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Remove scroll indicator from hero *)",
       "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Speed up page transition + layered motion *)",
       "Bash(git reset *)",
-      "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Add rich motion layer: parallax, word + scramble reveals, spotlight, hover overlays *)"
+      "Bash(git -c user.email=dev@local -c user.name=Dev commit -m 'Add rich motion layer: parallax, word + scramble reveals, spotlight, hover overlays *)",
+      "Bash(git commit -m ' *)",
+      "Bash(cp image-seeding/product_images/*.png storage/app/public/portfolio/)",
+      "Bash(cp image-seeding/logo_images/*.png storage/app/public/clients/)",
+      "Bash(cp image-seeding/client_images/*.png storage/app/public/testimonials/)",
+      "Bash(cp image-seeding/client_images/*.png storage/app/public/clients/ && ls storage/app/public/clients/ | head -20)"
+    ],
+    "additionalDirectories": [
+      "c:\\xampp-php8.2-new\\htdocs\\Egital\\no-name-advertising\\image-seeding\\client_images"
     ]
   }
 }

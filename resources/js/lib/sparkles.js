@@ -39,6 +39,16 @@ const PRESETS = {
     low:     { interval: 70, perTick: [1, 1], size: [6, 14], distance: [14, 36], duration: [600, 1000] },
 };
 
+// Ambient mode: a sparkle softly fades in/out somewhere in the container
+// every N ms. No cursor required — it's atmosphere. Tuned so the eye
+// catches occasional glints without ever being distracted.
+const AMBIENT_PRESETS = {
+    // Sparse, large twinkles spread across a wide section background.
+    default: { spawnEvery: [1800, 4200], size: [6, 14], duration: [2200, 3800] },
+    // Even sparser for very visible sections that shouldn't compete with content.
+    soft:    { spawnEvery: [3500, 7000], size: [4, 10], duration: [2600, 4200] },
+};
+
 function spawnSparkle(layer, x, y, preset) {
     const el = document.createElement('span');
     el.className = 'marquee__sparkle'; // shared sparkle styling lives under this class
@@ -141,12 +151,103 @@ export function attachSparkles(host, { intensity = 'default', setGlowVars = true
 }
 
 /**
+ * Spawn a single ambient twinkle inside `host` — slow fade-in,
+ * pause, slow fade-out. Uses the same `.marquee__sparkle` element so
+ * styling is shared; only the animation differs (heroAmbientTwinkle
+ * vs. sparklePop), driven by the `.is-ambient` modifier class in CSS.
+ */
+function spawnAmbientSparkle(host, preset) {
+    const el = document.createElement('span');
+    el.className = 'marquee__sparkle is-ambient';
+
+    const rect     = host.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const size     = preset.size[0]     + Math.random() * (preset.size[1]     - preset.size[0]);
+    const duration = preset.duration[0] + Math.random() * (preset.duration[1] - preset.duration[0]);
+    const x        = Math.random() * rect.width;
+    const y        = Math.random() * rect.height;
+
+    el.style.left = `${x}px`;
+    el.style.top  = `${y}px`;
+    el.style.setProperty('--s', `${size}px`);
+    el.style.setProperty('--d', `${duration}ms`);
+
+    el.innerHTML = SHAPE_VARIANTS[Math.floor(Math.random() * SHAPE_VARIANTS.length)];
+
+    host.appendChild(el);
+    el.addEventListener('animationend', () => el.remove(), { once: true });
+}
+
+/**
+ * Bind ambient sparkle behavior to a host. No cursor / hover needed —
+ * sparkles appear and fade out on their own at random positions inside
+ * the host. Pauses when the tab is hidden so it doesn't burn CPU.
+ *
+ * Returns a teardown function.
+ */
+export function attachAmbientSparkles(host, { intensity = 'default' } = {}) {
+    if (typeof window === 'undefined') return () => {};
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+    if (host.__ambientSparklesBound) return () => {};
+    host.__ambientSparklesBound = true;
+
+    const preset = AMBIENT_PRESETS[intensity] || AMBIENT_PRESETS.default;
+
+    if (getComputedStyle(host).position === 'static') {
+        host.style.position = 'relative';
+    }
+
+    let timer = null;
+    let paused = false;
+
+    const scheduleNext = () => {
+        if (paused) return;
+        const delay = preset.spawnEvery[0] + Math.random() * (preset.spawnEvery[1] - preset.spawnEvery[0]);
+        timer = window.setTimeout(() => {
+            spawnAmbientSparkle(host, preset);
+            scheduleNext();
+        }, delay);
+    };
+
+    const onVis = () => {
+        paused = document.hidden;
+        if (!paused) scheduleNext();
+        else if (timer) { clearTimeout(timer); timer = null; }
+    };
+    document.addEventListener('visibilitychange', onVis);
+
+    // Stagger an initial sparkle so visitors see one shortly after landing.
+    timer = window.setTimeout(() => {
+        spawnAmbientSparkle(host, preset);
+        scheduleNext();
+    }, 600 + Math.random() * 1200);
+
+    return () => {
+        document.removeEventListener('visibilitychange', onVis);
+        if (timer) clearTimeout(timer);
+        host.__ambientSparklesBound = false;
+    };
+}
+
+/**
  * Convenience helper: apply sparkles to every match within `scope`.
  * Skips elements already bound (so re-init after Barba swap is safe).
+ *
+ *   data-sparkles                          → cursor-trailing (default)
+ *   data-sparkles="ambient"                → ambient auto-spawn (default preset)
+ *   data-sparkles="ambient"
+ *     data-sparkles-intensity="soft"       → ambient, sparser
+ *   data-sparkles-intensity="low"          → cursor-trailing, small targets
  */
 export function initSparkles(scope = document, selector = '[data-sparkles]') {
     scope.querySelectorAll(selector).forEach((el) => {
+        const mode      = el.dataset.sparkles;        // 'ambient' if set, else default to cursor
         const intensity = el.dataset.sparklesIntensity || 'default';
-        attachSparkles(el, { intensity });
+
+        if (mode === 'ambient') {
+            attachAmbientSparkles(el, { intensity });
+        } else {
+            attachSparkles(el, { intensity });
+        }
     });
 }

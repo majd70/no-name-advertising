@@ -55,7 +55,7 @@
                                 <footer class="mt-12 lg:mt-16 flex items-center gap-4">
                                     @if($hasPhoto)
                                         <img src="{{ $t->photoUrl() }}"
-                                             alt="{{ $name }}"
+                                             alt="Portrait of {{ $name }}{{ $role ? ', ' . $role : '' }}{{ $company ? ' at ' . $company : '' }}"
                                              loading="lazy" decoding="async"
                                              data-img-fallback
                                              class="magnetic-soft img-mono w-14 h-14 rounded-full object-cover shrink-0 border hairline">

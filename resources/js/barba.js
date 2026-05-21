@@ -226,6 +226,11 @@ export function initBarba() {
         Splitting();
         updateActiveNav(namespace);
         runSectionInit(namespace, container);
+        // Init layout-level sparkles (lives in app.blade.php, outside
+        // the swapped Barba container so it must be initialized against
+        // the document, once). The internal __ambientSparklesBound guard
+        // makes a second call a no-op if this ever fires again.
+        initSparkles(document);
         ScrollTrigger.refresh();
     });
 
