@@ -7,11 +7,12 @@ use Illuminate\Database\Seeder;
 
 /**
  * Image strategy:
- *   - cover_image / images columns are left NULL on seed.
- *   - PortfolioItem::coverUrl() / galleryUrls() auto-generate a clean B&W
- *     SVG placeholder labelled with the item title.
- *   - Drop real images into public/storage/portfolio/<file>.jpg and set the
- *     column to that relative path to override the placeholder.
+ *   - When cover_image is set, the file at storage/app/public/<path> is
+ *     served (via the public/storage symlink).
+ *   - When NULL, PortfolioItem::coverUrl() returns a generated B&W SVG
+ *     placeholder labelled with the item title.
+ *   - Real images currently live in storage/app/public/portfolio/ (seeded
+ *     from the project-root image-seeding/ folder).
  */
 class PortfolioSeeder extends Seeder
 {
@@ -25,10 +26,11 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'branding',
                 'client_name' => 'Aurora Capital',
                 'year'        => 2025,
-                'cover_image' => null,
+                'cover_image' => 'portfolio/3d.jpg',
                 'images'      => null,
                 'link'        => null,
                 'order'       => 1,
+                'is_hero_featured' => true,
             ],
             [
                 'slug'        => 'mira-campaign',
@@ -37,10 +39,11 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'campaign',
                 'client_name' => 'MIRA Cosmetics',
                 'year'        => 2025,
-                'cover_image' => null,
+                'cover_image' => 'portfolio/470534652_1620637101897511_1150315131920075978_n.jpg',
                 'images'      => null,
                 'link'        => null,
                 'order'       => 2,
+                'is_hero_featured' => true,
             ],
             [
                 'slug'        => 'arq-architecture-site',
@@ -49,10 +52,11 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'web',
                 'client_name' => 'ARQ Studio',
                 'year'        => 2024,
-                'cover_image' => null,
+                'cover_image' => 'portfolio/470562722_1620636761897545_610642728859467882_n.jpg',
                 'images'      => null,
                 'link'        => 'https://arq.example',
                 'order'       => 3,
+                'is_hero_featured' => true,
             ],
             [
                 'slug'        => 'noor-launch-film',
@@ -61,10 +65,11 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'film',
                 'client_name' => 'NOOR Parfums',
                 'year'        => 2024,
-                'cover_image' => null,
+                'cover_image' => 'portfolio/470663983_1620637008564187_6983237189751712892_n.jpg',
                 'images'      => null,
                 'link'        => null,
                 'order'       => 4,
+                'is_hero_featured' => true,
             ],
             [
                 'slug'        => 'plinth-packaging',
@@ -73,10 +78,11 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'branding',
                 'client_name' => 'Plinth Co.',
                 'year'        => 2024,
-                'cover_image' => null,
+                'cover_image' => 'portfolio/470668904_1620636775230877_5643092473828861076_n.jpg',
                 'images'      => null,
                 'link'        => null,
                 'order'       => 5,
+                'is_hero_featured' => true,
             ],
             [
                 'slug'        => 'okean-art-direction',
@@ -85,7 +91,7 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'campaign',
                 'client_name' => 'Okean Foundation',
                 'year'        => 2023,
-                'cover_image' => null,
+                'cover_image' => 'portfolio/470685818_1620637128564175_8403248424444523950_n.jpg',
                 'images'      => null,
                 'link'        => null,
                 'order'       => 6,
@@ -97,7 +103,7 @@ class PortfolioSeeder extends Seeder
                 'category'    => 'web',
                 'client_name' => 'Halcyon Hotels',
                 'year'        => 2023,
-                'cover_image' => null,
+                'cover_image' => 'portfolio/470755517_1620636765230878_8589404222579363702_n.jpg',
                 'images'      => null,
                 'link'        => 'https://halcyon.example',
                 'order'       => 7,

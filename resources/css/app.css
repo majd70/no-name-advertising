@@ -142,6 +142,162 @@
 }
 
 /* =========================================================
+   Hero editorial collage — asymmetric portfolio tiles placed
+   in the right half of the hero. Each tile is absolutely
+   positioned using logical inline properties so RTL mirrors
+   the layout automatically. Sizes use aspect-ratio so tiles
+   stay proportional as the wrapper resizes.
+   ========================================================= */
+.hero-collage {
+    /* The wrapper itself is a positioning context for tiles.
+       It carries no visual style — just geometry. */
+}
+.hero-tile {
+    position: absolute;
+    overflow: hidden;
+    background: var(--color-soft);
+    border-radius: 2px;
+    box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.22);
+    will-change: transform, opacity;
+}
+
+/* 3D-tilt tile — establishes a perspective context so the inner <img>
+   can rotateX / rotateY (set by JS on mousemove) and appear to lift off
+   the page. The image is object-contain so it sits inside the tile with
+   visible matte around it; that empty matte is what makes the rotation
+   readable as 3D motion. A growing soft shadow reinforces the lift. */
+.hero-tile--3d {
+    perspective: 1100px;
+    perspective-origin: 50% 50%;
+    transition: box-shadow 0.5s var(--ease-power);
+}
+.hero-tile--3d img {
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    will-change: transform;
+    /* Override .img-mono's `transition: transform 0.6s` which would
+       otherwise fight every frame of the GSAP tilt tween. Filter
+       transition stays so the B&W → colour reveal still eases. */
+    transition: filter 0.6s var(--ease-power);
+}
+.hero-tile--3d:hover {
+    box-shadow:
+        0 50px 90px -34px rgba(0, 0, 0, 0.42),
+        0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+@media (prefers-reduced-motion: reduce), (hover: none) {
+    .hero-tile--3d { perspective: none; }
+    .hero-tile--3d img { transform: none !important; }
+}
+
+/* Tile label — bottom-inline-start, fades in with a soft dark backing for
+   readability over any tonal placeholder/photo. Hidden by default, slides
+   up + fades on hover for a subtle reveal. */
+.hero-tile__label {
+    background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0) 75%);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.45s var(--ease-power), transform 0.45s var(--ease-power);
+}
+.hero-tile:hover .hero-tile__label,
+.hero-tile:focus-visible .hero-tile__label {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Desktop layout (≥ 1025px) — 5 tiles in an editorial mosaic */
+.hero-tile--1 { top: 2%;  inset-inline-start: 28%; width: 72%; aspect-ratio: 4 / 3; }
+.hero-tile--2 { top: 6%;  inset-inline-start: 2%;  width: 22%; aspect-ratio: 1 / 1; }
+.hero-tile--3 { top: 62%; inset-inline-start: 0;   width: 48%; aspect-ratio: 4 / 3; }
+.hero-tile--4 { top: 54%; inset-inline-start: 50%; width: 22%; aspect-ratio: 1 / 1; }
+.hero-tile--5 { top: 60%; inset-inline-end: 0;     width: 26%; aspect-ratio: 3 / 4; }
+
+/* Tablet (768–1024px) — drop the two small accent tiles, give the
+   remaining three more breathing room. */
+@media (max-width: 1024px) {
+    .hero-tile--2,
+    .hero-tile--4 { display: none; }
+
+    .hero-tile--1 { top: 4%;  inset-inline-start: 16%; width: 84%; }
+    .hero-tile--3 { top: 60%; inset-inline-start: 0;   width: 52%; }
+    .hero-tile--5 { top: 64%; inset-inline-end: 0;     width: 34%; }
+}
+
+/* =========================================================
+   Hero — Version B (full-bleed background slider)
+   ========================================================= */
+.hero-slider__stage {
+    background: var(--color-paper);
+}
+.hero-slide {
+    will-change: opacity;
+}
+/* Heavy B&W ambient treatment — desaturated, lightened, softened so the
+   image reads as a backdrop the headline sits on rather than a competing
+   focal point. NOT using .img-mono because we don't want a hover-to-color
+   reveal here; the slider stays muted at all times. */
+.hero-slide__img {
+    filter: grayscale(100%) brightness(1.18) contrast(0.82);
+}
+
+/* Layer 1 — flat paper wash over the whole hero. Knocks the image back
+   uniformly so even the right side stays soft. */
+.hero-slider__veil-base {
+    background: var(--color-paper);
+    opacity: 0.42;
+}
+
+/* Layer 2 — paper gradient biased toward the headline zone (inline-start
+   in LTR; mirrored automatically in RTL). The headline lives in the first
+   ~55% of the hero, so this veil is opaque there and fades out toward the
+   inline-end edge, where the image is most visible. */
+.hero-slider__veil-text {
+    background: linear-gradient(
+        to var(--slider-veil-direction, right),
+        color-mix(in srgb, var(--color-paper) 78%, transparent) 0%,
+        color-mix(in srgb, var(--color-paper) 55%, transparent) 35%,
+        color-mix(in srgb, var(--color-paper) 18%, transparent) 70%,
+        transparent 100%
+    );
+}
+html[dir='rtl'] .hero-slider__veil-text { --slider-veil-direction: left; }
+
+.hero-slider__label {
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+    transition: opacity 0.4s var(--ease-power);
+}
+.hero-slider__dot.is-active {
+    background-color: var(--color-ink);
+    width: 36px;
+}
+
+/* In slider mode the dot-grid bg pattern is redundant and adds visual
+   noise behind the imagery — hide it. */
+[data-hero][data-hero-mode="slider"] [data-hero-parallax] {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide,
+    .hero-slider__label,
+    .hero-slider__dot { transition: none !important; }
+}
+
+/* Mobile horizontal strip — hide native scrollbar */
+.hero-mobile-strip {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+}
+.hero-mobile-strip::-webkit-scrollbar { display: none; }
+
+/* Reduced-motion safety net — JS already skips float/parallax, but
+   this defends against any residual transform inheritance. */
+@media (prefers-reduced-motion: reduce) {
+    .hero-tile { transform: none !important; }
+}
+
+/* =========================================================
    Page transition (Barba.js)
    The new transition is purely GSAP — fade + subtle slide on the
    <div data-barba="container">. No overlay element needed.

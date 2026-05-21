@@ -24,13 +24,30 @@ use Illuminate\Http\Request;
  */
 class PageController extends Controller
 {
-    public function home()
+    public function home(Request $request)
     {
         $featuredWork = PortfolioItem::published()->ordered()->take(4)->get();
         $clientLogos  = Client::published()->ordered()->take(8)->get();
 
+        // Hero showcase: prefer explicitly-flagged hero items; fall back to
+        // the first 5 published items by order so the collage is never empty.
+        $heroShowcase = PortfolioItem::published()->heroFeatured()->ordered()->take(5)->get();
+        if ($heroShowcase->isEmpty()) {
+            $heroShowcase = PortfolioItem::published()->ordered()->take(5)->get();
+        }
+
+        // ?hero=grid|slider overrides the persistent config setting so the
+        // two treatments can be A/B'd without a rebuild.
+        $heroMode = strtolower((string) $request->query('hero',
+            config('site.hero_showcase.mode', 'grid')));
+        if (!\in_array($heroMode, ['grid', 'slider'], true)) {
+            $heroMode = 'grid';
+        }
+
         return view('sections.home', [
             'featuredWork' => $featuredWork,
+            'heroShowcase' => $heroShowcase,
+            'heroMode'     => $heroMode,
             'clientLogos'  => $clientLogos,
             'meta' => [
                 'title'       => __('site.meta.home_title'),

@@ -3,27 +3,52 @@
 @section('section')
 <div data-barba="container" data-barba-namespace="home" class="pt-24 lg:pt-32">
 
-    {{-- ───────────── HERO ───────────── --}}
-    <section class="container-x relative min-h-[88vh] flex flex-col justify-center" data-hero>
-        <p class="eyebrow" data-hero-eyebrow data-anim-scramble>{{ __('site.hero.eyebrow') }}</p>
+    {{-- ───────────── HERO ─────────────
+         data-hero-mode is read by resources/js/animations/hero.js to pick
+         which animation path to run (grid floats vs slider crossfade).
+         Toggle modes with ?hero=grid or ?hero=slider, or set the persistent
+         default in config/site.php hero_showcase.mode. --}}
+    <section class="container-x relative min-h-[92vh] flex flex-col justify-center"
+             data-hero
+             data-hero-mode="{{ $heroMode }}">
 
-        <h1 class="display mt-4 split-reveal" data-splitting data-hero-headline>
-            {{ __('site.hero.headline') }}
-        </h1>
+        {{-- Desktop / tablet showcase (one of two treatments) --}}
+        @if($heroShowcase->isNotEmpty())
+            @if($heroMode === 'slider')
+                @include('partials.hero.slider')
+            @else
+                @include('partials.hero.grid')
+            @endif
+        @endif
 
-        <p class="mt-8 max-w-xl text-lg text-[var(--color-mute)]" data-hero-sub data-anim-words>
-            {{ __('site.hero.sub') }}
-        </p>
+        {{-- Text content stays the focal point. Constrained width on
+             desktop so it never collides with the showcase on the right. --}}
+        <div class="relative z-10 max-w-full md:max-w-[58%] lg:max-w-[54%]">
+            <p class="eyebrow" data-hero-eyebrow data-anim-scramble>{{ __('site.hero.eyebrow') }}</p>
 
-        <div class="mt-10 flex items-center gap-6">
-            <a href="{{ route('portfolio') }}"
-               data-nav-link data-route="portfolio"
-               class="magnetic inline-flex items-center gap-3 rounded-full bg-[var(--color-ink)] text-[var(--color-paper)] px-6 py-3 text-sm tracking-wider uppercase font-semibold hover:bg-[var(--color-coal)] transition-colors"
-              >
-                <span>{{ __('site.hero.cta') }}</span>
-                <span aria-hidden="true" class="rtl:rotate-180">→</span>
-            </a>
+            <h1 class="display mt-4 split-reveal" data-splitting data-hero-headline>
+                {{ __('site.hero.headline') }}
+            </h1>
+
+            <p class="mt-8 max-w-xl text-lg text-[var(--color-mute)]" data-hero-sub data-anim-words>
+                {{ __('site.hero.sub') }}
+            </p>
+
+            <div class="mt-10 flex items-center gap-6">
+                <a href="{{ route('portfolio') }}"
+                   data-nav-link data-route="portfolio"
+                   class="magnetic inline-flex items-center gap-3 rounded-full bg-[var(--color-ink)] text-[var(--color-paper)] px-6 py-3 text-sm tracking-wider uppercase font-semibold hover:bg-[var(--color-coal)] transition-colors"
+                  >
+                    <span>{{ __('site.hero.cta') }}</span>
+                    <span aria-hidden="true" class="rtl:rotate-180">→</span>
+                </a>
+            </div>
         </div>
+
+        {{-- Mobile-only horizontal showcase strip (shared by both modes). --}}
+        @if($heroShowcase->isNotEmpty())
+            @include('partials.hero.mobile-strip')
+        @endif
 
         {{-- Parallax background pattern (very subtle dot grid) --}}
         <div class="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]" data-hero-parallax>

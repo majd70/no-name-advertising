@@ -121,6 +121,30 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Hero showcase — the visual treatment of the work strip in the hero.
+    |
+    |  mode = 'grid'   → asymmetric collage of 5 tiles, gentle float
+    |  mode = 'slider' → single image crossfading slowly through 5 works
+    |
+    | The mode can be overridden per-request with ?hero=grid|slider for
+    | quick A/B comparison without rebuilding.
+    |--------------------------------------------------------------------------
+    */
+    'hero_showcase' => [
+        'mode' => env('HERO_SHOWCASE_MODE', 'grid'),
+
+        // Used only when no PortfolioItem records are flagged (or any exist).
+        // Each entry: ['url' => '...', 'label' => '...']
+        'fallback_images' => [],
+
+        // The slug of the PortfolioItem whose tile in the grid mode should
+        // get an interactive 3D tilt-on-hover effect (perspective + rotateX/Y
+        // following the cursor). Set to null to disable.
+        'tilt_3d_slug' => 'aurora-brand-system',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Portfolio categories — keys used to filter the portfolio grid.
     | Mirror the values used in PortfolioItem.category.
     |--------------------------------------------------------------------------
